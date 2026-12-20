@@ -8,8 +8,9 @@
  * 1. Membaca config.json sebagai pusat konfigurasi.
  * 2. Menyalin src/css/* -> docs/css/ dan src/js/* -> docs/js/ untuk GitHub Pages.
  * 3. Menggabungkan src/xml/* -> dist/theme.xml dengan sanitasi XML ketat.
- * 4. Memvalidasi well-formedness XML Blogger v3 (tag berpasangan, atribut,
- *    CDATA, tidak ada karakter & liar, dan tidak ada placeholder tersisa).
+ * 4. Membangun dist/pages-import.xml (Atom 1.0 Blogger) untuk impor 4 halaman
+ *    statis wajib sekaligus lewat Blogger -> Setelan -> Kelola blog -> Impor konten.
+ * 5. Memvalidasi well-formedness XML pada dist/theme.xml dan dist/pages-import.xml.
  */
 
 const fs = require("fs");
@@ -20,10 +21,12 @@ const CONFIG_PATH = path.join(ROOT_DIR, "config.json");
 const SRC_CSS_DIR = path.join(ROOT_DIR, "src", "css");
 const SRC_JS_DIR = path.join(ROOT_DIR, "src", "js");
 const SRC_XML_DIR = path.join(ROOT_DIR, "src", "xml");
+const PAGES_DIR = path.join(ROOT_DIR, "pages");
 const DOCS_CSS_DIR = path.join(ROOT_DIR, "docs", "css");
 const DOCS_JS_DIR = path.join(ROOT_DIR, "docs", "js");
 const DIST_DIR = path.join(ROOT_DIR, "dist");
 const DIST_THEME_PATH = path.join(DIST_DIR, "theme.xml");
+const DIST_PAGES_IMPORT_PATH = path.join(DIST_DIR, "pages-import.xml");
 
 const HTML_NON_VOID_TAGS = new Set([
   "a",
@@ -258,17 +261,95 @@ function buildThemeXml(config, assetBaseUrl) {
 }
 
 /**
- * Validator XML ketat berbasis tokenizer karakter per karakter (tanpa dependensi eksternal).
- * Memeriksa:
- * - Deklarasi XML & DOCTYPE
- * - Blok CDATA & komentar XML tertutup rapi
- * - Tidak ada karakter '&' liar di luar entitas XML valid (teks maupun atribut)
- * - Tag pembuka, penutup, dan self-closing berpasangan sempurna
- * - Atribut memiliki kutip valid dan tidak duplikat
- * - Tidak ada elemen non-void HTML yang dibuat self-closing (<script/>, <div/>, dll.)
- * - Syarat dasar Blogger v3 (b:layoutsVersion='3', b:skin CDATA, widget Blog1)
+ * Membangun dist/pages-import.xml berformat Atom 1.0 standar Blogger
+ * untuk mengimpor 4 halaman statis wajib sekaligus (1 kali upload).
  */
-function validateBloggerXml(xmlContent) {
+function buildPagesImportXml(config) {
+  const pagesCfg = config.pages || {};
+  const pageSpecs = [
+    {
+      id: "page-1-tentang-kami",
+      title: "Tentang Kami",
+      file: "tentang.html",
+      slug: pagesCfg.about || "/p/tentang-kami.html",
+      published: "2026-12-20T08:00:00.000+07:00"
+    },
+    {
+      id: "page-2-kontak",
+      title: "Kontak",
+      file: "kontak.html",
+      slug: pagesCfg.contact || "/p/kontak.html",
+      published: "2026-12-20T08:01:00.000+07:00"
+    },
+    {
+      id: "page-3-kebijakan-privasi",
+      title: "Kebijakan Privasi",
+      file: "kebijakan-privasi.html",
+      slug: pagesCfg.privacy || "/p/kebijakan-privasi.html",
+      published: "2026-12-20T08:02:00.000+07:00"
+    },
+    {
+      id: "page-4-disclaimer",
+      title: "Disclaimer",
+      file: "disclaimer.html",
+      slug: pagesCfg.disclaimer || "/p/disclaimer.html",
+      published: "2026-12-20T08:03:00.000+07:00"
+    }
+  ];
+
+  const entries = [];
+  for (const spec of pageSpecs) {
+    const fullPath = path.join(PAGES_DIR, spec.file);
+    if (!fs.existsSync(fullPath)) continue;
+
+    let rawHtml = readUtf8(fullPath)
+      .replace(/^<!--[\s\S]*?-->\s*/m, "")
+      .trim();
+
+    // Sinkronkan alamat email dari config.json jika pengguna sudah mengubahnya
+    rawHtml = rawHtml.split("redaksi.arsipngajigusbaha@gmail.com").join(config.contactEmail);
+
+    const safeTitle = escapeXml(spec.title);
+    const safeHtml = escapeXml(rawHtml);
+    const safeSlug = escapeXml(spec.slug);
+    const safeAuthor = escapeXml(config.siteName);
+
+    entries.push(
+      `  <entry>\n` +
+        `    <id>tag:blogger.com,1999:blog-arsipngajigusbaha.${spec.id}</id>\n` +
+        `    <published>${spec.published}</published>\n` +
+        `    <updated>${spec.published}</updated>\n` +
+        `    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#page'/>\n` +
+        `    <title type='text'>${safeTitle}</title>\n` +
+        `    <content type='html'>${safeHtml}</content>\n` +
+        `    <link href='https://arsipngajigusbaha.blogspot.com${safeSlug}' rel='alternate' title='${safeTitle}' type='text/html'/>\n` +
+        `    <author>\n` +
+        `      <name>${safeAuthor}</name>\n` +
+        `    </author>\n` +
+        `    <thr:total>0</thr:total>\n` +
+        `  </entry>`
+    );
+  }
+
+  if (entries.length === 0) return null;
+
+  return (
+    `<?xml version='1.0' encoding='UTF-8'?>\n` +
+    `<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gd='http://schemas.google.com/g/2005' xmlns:openSearch='http://a9.com/-/spec/opensearchrss/1.0/' xmlns:thr='http://purl.org/syndication/thread/1.0'>\n` +
+    `  <id>tag:blogger.com,1999:blog-arsipngajigusbaha</id>\n` +
+    `  <updated>2026-12-20T08:05:00.000+07:00</updated>\n` +
+    `  <title type='text'>${escapeXml(config.siteName)}</title>\n` +
+    `  <generator uri='https://www.blogger.com' version='7.00'>Blogger</generator>\n` +
+    entries.join("\n") +
+    `\n</feed>\n`
+  );
+}
+
+/**
+ * Validator XML ketat berbasis tokenizer karakter per karakter (tanpa dependensi eksternal).
+ */
+function validateXmlWellFormed(xmlContent, options = {}) {
+  const isBloggerTheme = Boolean(options.isBloggerTheme);
   const errors = [];
   const len = xmlContent.length;
   let pos = 0;
@@ -318,17 +399,20 @@ function validateBloggerXml(xmlContent) {
   }
 
   const stack = [];
-  const unresolvedPlaceholders = xmlContent.match(/\{\{[A-Z0-9_]+\}\}/g);
-  if (unresolvedPlaceholders) {
-    errors.push(
-      `Placeholder template belum terganti: ${Array.from(
-        new Set(unresolvedPlaceholders)
-      ).join(", ")}`
-    );
+
+  if (isBloggerTheme) {
+    const unresolvedPlaceholders = xmlContent.match(/\{\{[A-Z0-9_]+\}\}/g);
+    if (unresolvedPlaceholders) {
+      errors.push(
+        `Placeholder template belum terganti: ${Array.from(
+          new Set(unresolvedPlaceholders)
+        ).join(", ")}`
+      );
+    }
   }
 
   if (!xmlContent.startsWith("<?xml ")) {
-    errors.push("File XML harus diawali deklarasi <?xml version=\"1.0\" encoding=\"UTF-8\" ?>.");
+    errors.push("File XML harus diawali deklarasi <?xml ... ?>.");
   }
 
   while (pos < len) {
@@ -350,7 +434,6 @@ function validateBloggerXml(xmlContent) {
     const tagStartLine = line;
     const tagStartCol = col;
 
-    // 1. XML Processing Instruction <?...?>
     if (xmlContent.startsWith("<?", pos)) {
       const endIdx = xmlContent.indexOf("?>", pos + 2);
       if (endIdx === -1) {
@@ -361,7 +444,6 @@ function validateBloggerXml(xmlContent) {
       continue;
     }
 
-    // 2. CDATA <![CDATA[...]]>
     if (xmlContent.startsWith("<![CDATA[", pos)) {
       const endIdx = xmlContent.indexOf("]]>", pos + 9);
       if (endIdx === -1) {
@@ -372,7 +454,6 @@ function validateBloggerXml(xmlContent) {
       continue;
     }
 
-    // 3. Komentar XML <!--...-->
     if (xmlContent.startsWith("<!--", pos)) {
       const endIdx = xmlContent.indexOf("-->", pos + 4);
       if (endIdx === -1) {
@@ -387,7 +468,6 @@ function validateBloggerXml(xmlContent) {
       continue;
     }
 
-    // 4. DOCTYPE <!DOCTYPE ...>
     if (xmlContent.startsWith("<!DOCTYPE", pos)) {
       const endIdx = xmlContent.indexOf(">", pos + 9);
       if (endIdx === -1) {
@@ -398,7 +478,6 @@ function validateBloggerXml(xmlContent) {
       continue;
     }
 
-    // 5. Tag penutup </tag>
     if (xmlContent.startsWith("</", pos)) {
       advance(2);
       const nameStart = pos;
@@ -430,8 +509,7 @@ function validateBloggerXml(xmlContent) {
       continue;
     }
 
-    // 6. Tag pembuka atau self-closing <tag ...>
-    advance(1); // lewati '<'
+    advance(1);
     const nameStart = pos;
     while (pos < len && /[A-Za-z0-9_.:-]/.test(xmlContent[pos])) {
       advance(1);
@@ -469,21 +547,13 @@ function validateBloggerXml(xmlContent) {
       }
       const attrName = xmlContent.slice(attrStart, pos);
       if (!attrName) {
-        addError(
-          `Sintaks atribut tidak valid pada tag '<${tagName}>'.`,
-          attrLine,
-          attrCol
-        );
+        addError(`Sintaks atribut tidak valid pada tag '<${tagName}>'.`, attrLine, attrCol);
         advance(1);
         break;
       }
 
       if (seenAttrs.has(attrName)) {
-        addError(
-          `Atribut duplikat '${attrName}' pada tag '<${tagName}>'.`,
-          attrLine,
-          attrCol
-        );
+        addError(`Atribut duplikat '${attrName}' pada tag '<${tagName}>'.`, attrLine, attrCol);
       }
       seenAttrs.add(attrName);
 
@@ -499,7 +569,7 @@ function validateBloggerXml(xmlContent) {
         );
         continue;
       }
-      advance(1); // lewati '='
+      advance(1);
 
       while (pos < len && /\s/.test(xmlContent[pos])) {
         advance(1);
@@ -507,14 +577,10 @@ function validateBloggerXml(xmlContent) {
 
       const quote = xmlContent[pos];
       if (quote !== "'" && quote !== '"') {
-        addError(
-          `Nilai atribut '${attrName}' pada '<${tagName}>' wajib dibungkus tanda kutip.`,
-          line,
-          col
-        );
+        addError(`Nilai atribut '${attrName}' pada '<${tagName}>' wajib dibungkus tanda kutip.`, line, col);
         break;
       }
-      advance(1); // lewati kutip pembuka
+      advance(1);
 
       const valStartLine = line;
       const valStartCol = col;
@@ -538,18 +604,14 @@ function validateBloggerXml(xmlContent) {
       );
 
       if (xmlContent[pos] !== quote) {
-        addError(
-          `Nilai atribut '${attrName}' pada '<${tagName}>' tidak ditutup.`,
-          valStartLine,
-          valStartCol
-        );
+        addError(`Nilai atribut '${attrName}' pada '<${tagName}>' tidak ditutup.`, valStartLine, valStartCol);
         break;
       }
-      advance(1); // lewati kutip penutup
+      advance(1);
     }
 
     if (selfClosing) {
-      if (HTML_NON_VOID_TAGS.has(tagName.toLowerCase())) {
+      if (isBloggerTheme && HTML_NON_VOID_TAGS.has(tagName.toLowerCase())) {
         addError(
           `Elemen HTML non-void '<${tagName}/>' tidak boleh self-closing (gunakan '<${tagName}></${tagName}>' agar aman di peramban HTML5).`,
           tagStartLine,
@@ -565,15 +627,16 @@ function validateBloggerXml(xmlContent) {
     addError(`Tag '<${unclosed.name}>' tidak pernah ditutup.`, unclosed.line, unclosed.col);
   }
 
-  // Pemeriksaan standar Blogger v3
-  if (!xmlContent.includes("b:layoutsVersion='3'") && !xmlContent.includes('b:layoutsVersion="3"')) {
-    errors.push("Template tidak mendeklarasikan b:layoutsVersion='3'.");
-  }
-  if (!/<b:skin>\s*<!\[CDATA\[/.test(xmlContent)) {
-    errors.push("Blok <b:skin><![CDATA[...]]></b:skin> wajib tersedia.");
-  }
-  if (!/<b:widget\b[^>]*\bid=['"]Blog1['"][^>]*\btype=['"]Blog['"]/.test(xmlContent)) {
-    errors.push("Widget utama Blog1 (type='Blog') wajib tersedia.");
+  if (isBloggerTheme) {
+    if (!xmlContent.includes("b:layoutsVersion='3'") && !xmlContent.includes('b:layoutsVersion="3"')) {
+      errors.push("Template tidak mendeklarasikan b:layoutsVersion='3'.");
+    }
+    if (!/<b:skin>\s*<!\[CDATA\[/.test(xmlContent)) {
+      errors.push("Blok <b:skin><![CDATA[...]]></b:skin> wajib tersedia.");
+    }
+    if (!/<b:widget\b[^>]*\bid=['"]Blog1['"][^>]*\btype=['"]Blog['"]/.test(xmlContent)) {
+      errors.push("Widget utama Blog1 (type='Blog') wajib tersedia.");
+    }
   }
 
   return errors;
@@ -609,24 +672,45 @@ function main() {
     console.log(
       `[Build] Template Blogger ditulis ke ${path.relative(ROOT_DIR, DIST_THEME_PATH)} (${compiledXml.length} byte)`
     );
+
+    const pagesImportXml = buildPagesImportXml(config);
+    if (pagesImportXml) {
+      fs.writeFileSync(DIST_PAGES_IMPORT_PATH, pagesImportXml, "utf8");
+      console.log(
+        `[Build] Paket impor 4 halaman ditulis ke ${path.relative(ROOT_DIR, DIST_PAGES_IMPORT_PATH)} (${pagesImportXml.length} byte)`
+      );
+    }
   }
 
   if (!fs.existsSync(DIST_THEME_PATH)) {
     throw new Error(`File ${DIST_THEME_PATH} belum tersedia untuk divalidasi.`);
   }
 
-  const finalXml = readUtf8(DIST_THEME_PATH);
-  const validationErrors = validateBloggerXml(finalXml);
-
-  if (validationErrors.length > 0) {
-    console.error("\n[GAGAL] Validasi XML Blogger menemukan kesalahan:");
-    for (const err of validationErrors) {
+  const themeErrors = validateXmlWellFormed(readUtf8(DIST_THEME_PATH), {
+    isBloggerTheme: true
+  });
+  if (themeErrors.length > 0) {
+    console.error("\n[GAGAL] Validasi dist/theme.xml menemukan kesalahan:");
+    for (const err of themeErrors) {
       console.error(`  - ${err}`);
     }
     process.exit(1);
   }
+  console.log("[OK]    Validasi XML Blogger v3 (dist/theme.xml) lulus tanpa galat.");
 
-  console.log("[OK]    Validasi XML Blogger v3 lulus tanpa galat (well-formed, CDATA aman, tanpa & liar).");
+  if (fs.existsSync(DIST_PAGES_IMPORT_PATH)) {
+    const pagesErrors = validateXmlWellFormed(readUtf8(DIST_PAGES_IMPORT_PATH), {
+      isBloggerTheme: false
+    });
+    if (pagesErrors.length > 0) {
+      console.error("\n[GAGAL] Validasi dist/pages-import.xml menemukan kesalahan:");
+      for (const err of pagesErrors) {
+        console.error(`  - ${err}`);
+      }
+      process.exit(1);
+    }
+    console.log("[OK]    Validasi XML Impor 4 Halaman (dist/pages-import.xml) lulus tanpa galat.");
+  }
 }
 
 try {
