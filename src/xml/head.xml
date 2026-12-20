@@ -1,0 +1,120 @@
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <meta content='#1B4332' name='theme-color'/>
+
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title.escaped/> &#8212; {{TAGLINE}}</title>
+  <b:elseif cond='data:view.isError'/>
+    <title>Halaman Tidak Ditemukan | <data:blog.title.escaped/></title>
+  <b:else/>
+    <title><data:view.title.escaped/> | <data:blog.title.escaped/></title>
+  </b:if>
+
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+  <b:elseif cond='data:blog.metaDescription'/>
+    <meta expr:content='data:blog.metaDescription.escaped' name='description'/>
+  <b:else/>
+    <meta content='{{TAGLINE}}' name='description'/>
+  </b:if>
+
+  <link expr:href='data:view.url.canonical' rel='canonical'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- Open Graph & Twitter Card -->
+  <meta content='id_ID' property='og:locale'/>
+  <meta expr:content='data:blog.title.escaped' property='og:site_name'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <b:if cond='data:view.isPost'>
+    <meta content='article' property='og:type'/>
+    <meta expr:content='data:view.title.escaped' property='og:title'/>
+  <b:elseif cond='data:view.isHomepage'/>
+    <meta content='website' property='og:type'/>
+    <meta expr:content='data:blog.title.escaped' property='og:title'/>
+  <b:else/>
+    <meta content='website' property='og:type'/>
+    <meta expr:content='data:view.title.escaped' property='og:title'/>
+  </b:if>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' property='og:description'/>
+  <b:else/>
+    <meta content='{{TAGLINE}}' property='og:description'/>
+  </b:if>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='data:view.featuredImage' property='og:image'/>
+    <meta content='summary_large_image' name='twitter:card'/>
+    <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+  <b:else/>
+    <meta content='summary' name='twitter:card'/>
+  </b:if>
+  <meta expr:content='data:view.title.escaped' name='twitter:title'/>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+  <b:else/>
+    <meta content='{{TAGLINE}}' name='twitter:description'/>
+  </b:if>
+
+  <!-- JSON-LD WebSite untuk Beranda -->
+  <b:if cond='data:view.isHomepage'>
+    <script type='application/ld+json'>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "<data:blog.title.jsonEscaped/>",
+      "description": "{{TAGLINE_JSON}}",
+      "url": "<data:blog.homepageUrl.canonical/>",
+      "inLanguage": "id-ID",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "<data:blog.homepageUrl.canonical/>search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+  </b:if>
+
+  <!-- CSS Kritis Minimal di dalam b:skin untuk mencegah Layout Shift (CLS) -->
+  <b:skin><![CDATA[
+/*
+-----------------------------------------------
+Blogger Template Style
+Name:     Arsip Ngaji Gus Baha (Hybrid v3)
+Version:  {{ASSET_VERSION}}
+AssetURL: {{ASSET_BASE_URL}}
+-----------------------------------------------
+*/
+:root{--color-bg:#FAF9F6;--color-surface:#FFFFFF;--color-primary:#1B4332;--color-accent:#B45309;--color-text:#1F2937;--color-text-secondary:#4B5563;--color-border:#E5E7EB;--reading-size:17px;--reading-line-height:1.75}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:0;background-color:#FAF9F6;color:#1F2937;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden}
+a{color:#1B4332}
+.skip-link{position:absolute;left:-9999px}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 1rem}
+.site-header{background:#FFFFFF;border-bottom:1px solid #E5E7EB;position:sticky;top:0;z-index:500}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.85rem 0}
+.site-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700;line-height:1.2}
+.site-title a{color:#1B4332;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:#1B4332;color:#FAF9F6;font-size:.95rem}
+.site-tagline,.header-search-desktop,.site-nav-wrap{display:none}
+.site-content{padding:1.25rem 0 3rem}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}
+.article-shell,.post-card,.archive-hero{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:1.25rem}
+.post-body{font-size:var(--reading-size);line-height:var(--reading-line-height);max-width:68ch}
+.site-footer{background:#1B4332;color:#E8F0EC;margin-top:2rem;padding:2.25rem 0 2rem}
+.ad-slot[hidden]{display:none}
+@media(min-width:768px){:root{--reading-size:18px}.site-tagline{display:block;margin:.2rem 0 0;font-size:.8125rem;color:#4B5563}}
+@media(min-width:960px){.menu-toggle{display:none}.header-search-desktop{display:block;width:280px}.site-nav-wrap{display:block;border-top:1px solid #E5E7EB;background:#FCFBF8;padding:.4rem 0}.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem .35rem}}
+@media(min-width:1024px){.content-grid{grid-template-columns:minmax(0,1fr) 310px;gap:2.5rem}}
+  ]]></b:skin>
+
+  <b:template-skin><![CDATA[
+body#layout { background: #FAF9F6; }
+body#layout .site-header, body#layout .site-footer { padding: 8px; }
+body#layout .content-grid { display: flex; gap: 16px; }
+body#layout #main-section { flex: 1 1 65%; }
+body#layout #sidebar-section { flex: 1 1 32%; }
+  ]]></b:template-skin>
+
+  <!-- Stylesheet Utama dari GitHub Pages -->
+  <link href='{{ASSET_BASE_URL}}/css/style.css?v={{ASSET_VERSION}}' rel='stylesheet' type='text/css'/>
+</head>

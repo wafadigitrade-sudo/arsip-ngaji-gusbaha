@@ -1,0 +1,53 @@
+<a class='skip-link' href='#main-content'>Langsung ke isi bacaan</a>
+<div aria-hidden='true' class='reading-progress' data-reading-progress='true'></div>
+
+<header class='site-header' role='banner'>
+  <div class='container'>
+    <div class='header-top'>
+      <div class='site-brand'>
+        <p class='site-title'>
+          <a expr:href='data:blog.homepageUrl'>
+            <span aria-hidden='true' class='brand-mark'>A</span>
+            <span><data:blog.title/></span>
+          </a>
+        </p>
+        <p class='site-tagline'>{{TAGLINE}}</p>
+      </div>
+
+      <div class='header-controls'>
+        <div class='header-search-desktop'>
+          <form action='/search' class='search-form' method='get' role='search'>
+            <label class='sr-only' for='search-input-desktop'>Cari transkrip atau tema kajian</label>
+            <input class='search-input' expr:value='data:view.isSearch ? data:view.search.query : &quot;&quot;' id='search-input-desktop' name='q' placeholder='Cari transkrip atau tema...' required='required' type='search'/>
+            <button class='search-button' type='submit'>Cari</button>
+          </form>
+        </div>
+
+        <button aria-controls='primary-navigation' aria-expanded='false' aria-label='Buka menu navigasi' class='menu-toggle' data-menu-toggle='true' type='button'>
+          <span aria-hidden='true' class='menu-toggle-icon'>
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label='Navigasi Kategori Utama' class='site-nav-wrap' id='primary-navigation'>
+    <div class='container'>
+      <div class='nav-search-mobile'>
+        <form action='/search' class='search-form' method='get' role='search'>
+          <label class='sr-only' for='search-input-mobile'>Cari transkrip atau tema kajian</label>
+          <input class='search-input' expr:value='data:view.isSearch ? data:view.search.query : &quot;&quot;' id='search-input-mobile' name='q' placeholder='Cari transkrip, kitab, atau anekdot...' required='required' type='search'/>
+          <button class='search-button' type='submit'>Cari</button>
+        </form>
+      </div>
+
+      <ul class='nav-list'>
+{{NAV_LINKS}}
+      </ul>
+    </div>
+  </nav>
+</header>

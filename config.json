@@ -1,0 +1,22 @@
+{
+  "siteName": "Arsip Ngaji Gus Baha",
+  "tagline": "Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim",
+  "githubPagesBaseUrl": "https://github.com/wafadigitrade-sudo/arsip-ngaji-gusbaha.git",
+  "assetVersion": "1.0.0",
+  "contactEmail": "redaksi.arsipngajigusbaha@gmail.com",
+  "reportFormUrl": "",
+  "labels": [
+    "Ceramah Utuh",
+    "Anekdot Utuh",
+    "Intisari Ngaji",
+    "Tafsir & Kitab",
+    "Fiqih Keseharian",
+    "Keluarga & Hati"
+  ],
+  "pages": {
+    "about": "/p/tentang-kami.html",
+    "contact": "/p/kontak.html",
+    "privacy": "/p/kebijakan-privasi.html",
+    "disclaimer": "/p/disclaimer.html"
+  }
+}

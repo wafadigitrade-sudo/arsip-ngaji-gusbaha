@@ -1,0 +1,13 @@
+{
+  "name": "arsip-ngaji-gusbaha",
+  "version": "1.0.0",
+  "description": "Proyek hibrida Blogger + GitHub Pages untuk Arsip Ngaji Gus Baha (Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim).",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "validate": "node scripts/build.js --validate-only"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

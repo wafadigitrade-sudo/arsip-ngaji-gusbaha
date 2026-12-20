@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Postingan HTML Blogger — Arsip Ngaji Gus Baha</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-tint: #F4F2EC;
+      --primary: #1B4332;
+      --primary-hover: #143326;
+      --primary-soft: #ECF4F0;
+      --accent: #B45309;
+      --accent-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+      --success: #166534;
+      --success-soft: #F0FDF4;
+      --success-border: #BBF7D0;
+      --text: #1F2937;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 1.15rem 1rem;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .topbar p {
+      margin: 0.25rem 0 0;
+      font-size: 0.875rem;
+      color: #D7E5DE;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .draft-banner {
+      display: none;
+      margin-bottom: 1.25rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-soft);
+      border: 1px solid #B7D8C7;
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .draft-banner.is-visible { display: block; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(27, 67, 50, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-badge {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .step-badge--optional {
+      background-color: var(--surface-tint);
+      color: var(--muted);
+    }
+
+    .field {
+      margin-top: 1rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .field-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .req {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    textarea.tall {
+      min-height: 190px;
+      font-family: var(--font-sans);
+      line-height: 1.65;
+    }
+
+    textarea.code-output {
+      min-height: 300px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      background-color: #F9FAFB;
+      line-height: 1.5;
+    }
+
+    .help-text {
+      margin: 0.35rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tip-box {
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.8rem;
+      background-color: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.82rem;
+      color: #78350F;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .status-pill--ok {
+      background-color: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .status-pill--error {
+      background-color: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .status-pill--warn {
+      background-color: var(--accent-soft);
+      border: 1px solid #F5CE75;
+      color: #92400E;
+    }
+
+    .counter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+    }
+
+    .counter-ok { color: var(--success); font-weight: 600; }
+    .counter-warn { color: var(--danger); font-weight: 600; }
+
+    /* Dynamic Repeater Rows */
+    .repeater-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .repeater-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    .repeater-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .chapter-grid .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .glossary-grid {
+        grid-template-columns: 1fr 140px;
+      }
+      .glossary-grid .span-2 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Verification Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem 0.85rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item span {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover { background-color: #92400E; }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-soft);
+    }
+
+    .btn-light {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-danger-ghost {
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-ghost:hover {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    /* Error Guard Panel */
+    .error-panel {
+      display: none;
+      margin-bottom: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background-color: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger);
+      color: #7F1D1D;
+    }
+
+    .error-panel.is-visible { display: block; }
+
+    .error-panel h2 {
+      margin: 0 0 0.5rem;
+      font-size: 0.98rem;
+      color: var(--danger);
+    }
+
+    .error-panel ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    .error-panel li { margin-bottom: 0.3rem; }
+
+    /* Output Sticky Column */
+    .output-sticky {
+      position: static;
+    }
+
+    @media (min-width: 1024px) {
+      .output-sticky {
+        position: sticky;
+        top: 1rem;
+      }
+    }
+
+    .output-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0.85rem 0 0.6rem;
+    }
+
+    .preview-pane {
+      margin-top: 0.85rem;
+      padding: 1rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      max-height: 440px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .preview-empty {
+      color: var(--muted);
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* Mini Preview Styling mirroring docs/css/style.css */
+    .preview-pane h2 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 1.25rem 0 0.5rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-pane h3 {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      margin: 1rem 0 0.4rem;
+    }
+    .preview-pane blockquote {
+      margin: 1rem 0;
+      padding: 0.7rem 0.9rem;
+      background: #FFFFFF;
+      border-left: 3px solid var(--accent);
+      font-family: var(--font-serif);
+    }
+    .preview-pane .angb-context-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+      font-size: 0.86rem;
+    }
+    .preview-pane .angb-context-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-pane .angb-context-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .preview-pane .angb-topic-badge {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .preview-pane .angb-video {
+      background: #1B4332;
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+    }
+    .preview-pane .angb-video::after {
+      content: "Pemutar Lite YouTube Ceramah Utuh — ID: " attr(data-youtube-id) " (" attr(data-channel) " • " attr(data-duration) ")";
+      display: block;
+      font-weight: 600;
+    }
+    .preview-pane .angb-chapters,
+    .preview-pane .angb-summary-box,
+    .preview-pane .angb-glossary,
+    .preview-pane .angb-affiliate-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin: 1rem 0;
+      font-size: 0.86rem;
+    }
+    .preview-pane .angb-chapter-list {
+      list-style: none;
+      margin: 0.5rem 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .preview-pane .angb-chapter-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .preview-pane .angb-chapter-range {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .preview-pane .angb-affiliate-badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #92400E;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .preview-pane .angb-affiliate-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      margin-bottom: 0;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Generator Postingan HTML Blogger &mdash; Arsip Ngaji Gus Baha</h1>
+        <p>Alat lokal (offline) dengan pengaman kelengkapan sumber, konteks utuh, dan anti-multi-tafsir sebelum dipublikasikan ke Blogger.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-light" id="btn-save-draft" type="button">Simpan Draf di Browser</button>
+        <button class="btn btn-light" id="btn-reset-form" type="button">Reset Formulir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="draft-banner" id="draft-banner" role="status" aria-live="polite"></div>
+
+    <div class="error-panel" id="error-panel" role="alert" tabindex="-1">
+      <h2>Belum Dapat Membuat Kode HTML — Lengkapi Syarat Wajib Berikut:</h2>
+      <ul id="error-list"></ul>
+    </div>
+
+    <div class="layout">
+      <!-- Kolom Kiri: Formulir Terstruktur -->
+      <form id="generator-form" novalidate>
+        <!-- Bagian 1: Identitas & Sumber Ceramah Utuh -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>1. Judul, Jenis Bahasan &amp; Sumber Ceramah Utuh</span>
+            <span class="step-badge">Wajib</span>
+          </h2>
+
+          <div class="field">
+            <label class="field-label" for="f-title">Judul Artikel <span class="req">*</span></label>
+            <input id="f-title" type="text" placeholder="Contoh: Hakikat Syukur dan Ketenangan Hati dalam Tafsir Jalalain">
+            <div class="tip-box">
+              <strong>Tips Anti-Clickbait:</strong> Tulis judul yang netral, tenang, dan deskriptif sesuai tema kajian/kitab. Hindari kalimat sensasional, potongan ucapan yang memancing salah paham, atau kata seperti &ldquo;Mengejutkan!&rdquo;, &ldquo;Viral!&rdquo;, dan &ldquo;Bikin Menangis!&rdquo;.
+            </div>
+          </div>
+
+          <div class="field-row field-row--2">
+            <div>
+              <label class="field-label" for="f-topic-type">Jenis Bahasan <span class="req">*</span></label>
+              <select id="f-topic-type">
+                <option value="">-- Pilih Jenis Bahasan --</option>
+                <option value="ceramah-utuh">Ceramah Utuh</option>
+                <option value="penjelasan-tematik">Penjelasan Tematik</option>
+                <option value="analogi">Analogi / Perumpamaan</option>
+                <option value="anekdot-utuh">Anekdot Utuh</option>
+                <option value="nukilan-kitab">Nukilan Kitab</option>
+              </select>
+              <p class="help-text">Untuk jenis <em>Analogi / Perumpamaan</em> dan <em>Nukilan Kitab</em>, catatan pengingat konteks otomatis muncul di blog.</p>
+            </div>
+
+            <div>
+              <label class="field-label" for="f-duration">Durasi Ceramah Utuh <span class="req">*</span></label>
+              <input id="f-duration" type="text" placeholder="Contoh: 01:12:45 atau 39:50">
+              <p class="help-text">Tulis durasi asli rekaman utuh di YouTube (format MM:SS atau HH:MM:SS).</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="f-youtube-url">Tautan Video YouTube Ceramah Utuh <span class="req">*</span></label>
+            <input id="f-youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/...">
+            <div id="youtube-status" hidden></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="f-channel">Nama Kanal Sumber Resmi <span class="req">*</span></label>
+            <input id="f-channel" type="text" placeholder="Contoh: Santri Gayeng / Ngaji Kyai / LP3IA Narukan">
+            <p class="help-text">Cantumkan nama kanal sumber resmi pengunggah ceramah utuh.</p>
+          </div>
+
+          <div class="field" id="parent-article-wrap" hidden>
+            <label class="field-label" for="f-parent-url">Tautan Artikel Induk Ceramah Utuh (Opsional)</label>
+            <input id="f-parent-url" type="url" placeholder="https://bloganda.blogspot.com/2026/12/ceramah-utuh-...">
+            <p class="help-text">Karena jenis bahasan bukan &ldquo;Ceramah Utuh&rdquo;, Anda dapat menautkan artikel transkrip ceramah utuh induknya di sini.</p>
+          </div>
+        </section>
+
+        <!-- Bagian 2: Konteks Pengantar & Intisari -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>2. Konteks Pengantar &amp; Intisari Utama</span>
+            <span class="step-badge">Wajib</span>
+          </h2>
+
+          <div class="field">
+            <label class="field-label" for="f-context">Konteks Pengantar Wajib (Minimal 60 Karakter) <span class="req">*</span></label>
+            <textarea id="f-context" placeholder="Jelaskan latar belakang majelis, kitab/ayat yang sedang dibahas, atau pertanyaan awal yang melatari penjelasan Gus Baha agar pembaca memahami konteks utuhnya..."></textarea>
+            <div class="counter-row">
+              <span class="help-text" style="margin:0;">Muncul di kotak &ldquo;Baca dalam Konteks Utuh&rdquo; pada awal artikel.</span>
+              <span id="context-counter" class="counter-warn">0 / 60 karakter minimum</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="f-summary">Intisari Utama (3&ndash;5 Poin Ringkas, Satu Poin per Baris) <span class="req">*</span></label>
+            <textarea id="f-summary" placeholder="Tulis 3 sampai 5 poin intisari (1 baris = 1 poin):&#10;Syukur berawal dari menyadari nikmat iman dan kesehatan harian.&#10;Qanaah adalah kelapangan hati disertai ikhtiar, bukan pasrah tanpa usaha.&#10;Memahami analogi ceramah perlu menyimak alur kitab secara utuh."></textarea>
+            <div class="counter-row">
+              <span class="help-text" style="margin:0;">Masuk ke kotak <code>.angb-summary-box</code> dengan tombol <strong>Salin Intisari + Sumber Ceramah</strong>.</span>
+              <span id="summary-counter" class="counter-warn">0 poin (target 3&ndash;5 poin)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian 3: Daftar Bab & Rentang Menit -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>3. Daftar Bab &amp; Rentang Argumen Utuh</span>
+            <span class="step-badge">Wajib Minimal 1 Bab</span>
+          </h2>
+          <p class="help-text">Gunakan menit awal <strong>pengantar argumen</strong> sampai menit selesai bahasan (bukan melompat tepat di satu kalimat sensasional). Format waktu: <code>MM:SS</code> atau <code>HH:MM:SS</code>.</p>
+
+          <div class="repeater-list" id="chapter-list"></div>
+
+          <div class="field">
+            <button class="btn btn-outline" id="btn-add-chapter" type="button">+ Tambah Bab</button>
+          </div>
+        </section>
+
+        <!-- Bagian 4: Transkrip / Uraian Terstruktur -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>4. Transkrip / Uraian Terstruktur</span>
+            <span class="step-badge">Wajib</span>
+          </h2>
+          <div class="field">
+            <label class="field-label" for="f-transcript">Isi Transkrip <span class="req">*</span></label>
+            <textarea class="tall" id="f-transcript" placeholder="## 1. Pengantar Pembahasan&#10;Tulis paragraf transkrip dengan bahasa yang rapi dan mudah dibaca. Pisahkan antar paragraf dengan satu baris kosong.&#10;&#10;### Subbagian Penjelasan (opsional)&#10;Gunakan awalan &quot;## &quot; untuk subjudul H2, &quot;### &quot; untuk H3, dan &quot;> &quot; untuk kutipan berkonteks.&#10;&#10;## 2. Pokok Bahasan Utama&#10;Lanjutkan uraian transkrip secara utuh..."></textarea>
+            <p class="help-text">Panduan format otomatis: baris awalan <code>## </code> menjadi <code>&lt;h2&gt;</code>, awalan <code>### </code> menjadi <code>&lt;h3&gt;</code>, awalan <code>&gt; </code> menjadi <code>&lt;blockquote&gt;</code>, dan paragraf biasa menjadi <code>&lt;p&gt;</code>.</p>
+          </div>
+        </section>
+
+        <!-- Bagian 5: Glosarium Istilah (Opsional) -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>5. Glosarium Istilah Pesantren / Arab / Jawa</span>
+            <span class="step-badge step-badge--optional">Opsional</span>
+          </h2>
+          <p class="help-text">Tambahkan istilah penting (misalnya <em>Qanaah</em>, <em>Syarah</em>, <em>Rukhshah</em>, <em>Nrimo</em>) agar pembaca umum tidak keliru memahami istilah majelis.</p>
+
+          <div class="repeater-list" id="glossary-list"></div>
+
+          <div class="field">
+            <button class="btn btn-outline" id="btn-add-glossary" type="button">+ Tambah Istilah</button>
+          </div>
+        </section>
+
+        <!-- Bagian 6: Kartu Rekomendasi Afiliasi Buku/Rujukan (Opsional) -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>6. Kartu Rekomendasi Afiliasi Buku / Kitab Rujukan</span>
+            <span class="step-badge step-badge--optional">Opsional</span>
+          </h2>
+          <p class="help-text">Isi bagian ini hanya jika ada buku/kitab terjemahan yang benar-benar relevan dengan ceramah. Kartu otomatis diberi lencana <strong>Tautan Afiliasi</strong>, catatan transparansi, dan atribut <code>rel="nofollow sponsored noopener"</code>.</p>
+
+          <div class="field">
+            <label class="field-label" for="f-aff-name">Nama Buku / Kitab / Produk Rujukan</label>
+            <input id="f-aff-name" type="text" placeholder="Contoh: Terjemah Tafsir Al-Jalalain Lengkap 2 Jilid">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="f-aff-desc">Deskripsi Relevansi dengan Ceramah</label>
+            <textarea id="f-aff-desc" style="min-height:74px;" placeholder="Contoh: Kitab utama yang dibacakan dan dijelaskan oleh Gus Baha dalam pengajian ini. Cocok bagi pembaca yang ingin menyimak matan tafsir lengkapnya."></textarea>
+          </div>
+
+          <div class="field-row field-row--2">
+            <div>
+              <label class="field-label" for="f-aff-cta">Estimasi Kisaran Harga / Teks Tombol</label>
+              <input id="f-aff-cta" type="text" placeholder="Contoh: Cek Kitab di Toko (~Rp145.000)">
+            </div>
+            <div>
+              <label class="field-label" for="f-aff-url">URL Tautan Afiliasi</label>
+              <input id="f-aff-url" type="url" placeholder="https://toko.contoh.id/produk-kitab">
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian 7: Checklist Verifikasi Wajib -->
+        <section class="card">
+          <h2 class="card-title">
+            <span>7. Checklist Verifikasi Wajib (Pengaman Anti-Multi-Tafsir)</span>
+            <span class="step-badge">Wajib 3/3</span>
+          </h2>
+          <p class="help-text">Ketiga pernyataan di bawah ini wajib diperiksa dan dicentang sebelum kode HTML dapat dibuat.</p>
+
+          <div class="checklist">
+            <label class="check-item">
+              <input id="chk-full-source" type="checkbox">
+              <span>Sumber berasal dari rekaman ceramah utuh, bukan potongan pendek hasil edit ulang.</span>
+            </label>
+            <label class="check-item">
+              <input id="chk-verified-terms" type="checkbox">
+              <span>Istilah agama, ayat/hadis, atau nukilan kitab sudah disimak ulang (atau diberi tanda <code>[perlu verifikasi audio]</code>).</span>
+            </label>
+            <label class="check-item">
+              <input id="chk-no-twist" type="checkbox">
+              <span>Judul dan ringkasan tidak memelintir konteks atau memancing multi-tafsir.</span>
+            </label>
+          </div>
+
+          <div class="field" style="margin-top:1.25rem;">
+            <button class="btn btn-primary btn-block" id="btn-generate" type="submit">Buat Kode HTML untuk Blogger</button>
+          </div>
+        </section>
+      </form>
+
+      <!-- Kolom Kanan: Pratinjau & Hasil Kode HTML -->
+      <aside class="output-sticky">
+        <section class="card">
+          <h2 class="card-title">
+            <span>Hasil Kode HTML Siap Tempel ke Blogger</span>
+            <span class="step-badge step-badge--optional">Tampilan HTML</span>
+          </h2>
+          <p class="help-text">Salin kode di bawah ini, lalu tempel di editor postingan Blogger pada mode <strong>Tampilan HTML</strong> (bukan Tampilan Menulis).</p>
+
+          <div class="output-toolbar">
+            <span id="copy-status" class="help-text" style="margin:0;" role="status" aria-live="polite">Belum ada kode yang dibuat.</span>
+            <button class="btn btn-accent" id="btn-copy-html" type="button" disabled>Salin Kode HTML</button>
+          </div>
+
+          <textarea class="code-output" id="html-output" readonly placeholder="Klik 'Buat Kode HTML untuk Blogger' setelah seluruh kolom wajib dan 3 checklist verifikasi terpenuhi..."></textarea>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">
+            <span>Pratinjau Visual Singkat</span>
+            <span class="step-badge step-badge--optional">Lokal</span>
+          </h2>
+          <div class="preview-pane" id="visual-preview">
+            <p class="preview-empty">Pratinjau susunan artikel akan tampil di sini setelah validasi lulus dan kode HTML berhasil dibuat.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DRAFT_KEY = "angb_post_generator_draft_v1";
+      var TOPIC_LABELS = {
+        "ceramah-utuh": "Ceramah Utuh",
+        "penjelasan-tematik": "Penjelasan Tematik",
+        "analogi": "Analogi / Perumpamaan",
+        "anekdot-utuh": "Anekdot Utuh",
+        "nukilan-kitab": "Nukilan Kitab"
+      };
+
+      var form = document.getElementById("generator-form");
+      var fTitle = document.getElementById("f-title");
+      var fTopicType = document.getElementById("f-topic-type");
+      var fDuration = document.getElementById("f-duration");
+      var fYoutubeUrl = document.getElementById("f-youtube-url");
+      var fChannel = document.getElementById("f-channel");
+      var fParentUrl = document.getElementById("f-parent-url");
+      var parentArticleWrap = document.getElementById("parent-article-wrap");
+      var fContext = document.getElementById("f-context");
+      var fSummary = document.getElementById("f-summary");
+      var fTranscript = document.getElementById("f-transcript");
+      var fAffName = document.getElementById("f-aff-name");
+      var fAffDesc = document.getElementById("f-aff-desc");
+      var fAffCta = document.getElementById("f-aff-cta");
+      var fAffUrl = document.getElementById("f-aff-url");
+
+      var chkFullSource = document.getElementById("chk-full-source");
+      var chkVerifiedTerms = document.getElementById("chk-verified-terms");
+      var chkNoTwist = document.getElementById("chk-no-twist");
+
+      var youtubeStatus = document.getElementById("youtube-status");
+      var contextCounter = document.getElementById("context-counter");
+      var summaryCounter = document.getElementById("summary-counter");
+      var chapterList = document.getElementById("chapter-list");
+      var glossaryList = document.getElementById("glossary-list");
+      var errorPanel = document.getElementById("error-panel");
+      var errorList = document.getElementById("error-list");
+      var htmlOutput = document.getElementById("html-output");
+      var visualPreview = document.getElementById("visual-preview");
+      var btnCopyHtml = document.getElementById("btn-copy-html");
+      var copyStatus = document.getElementById("copy-status");
+      var draftBanner = document.getElementById("draft-banner");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isValidHttpUrl(value) {
+        var trimmed = String(value || "").trim();
+        if (!trimmed) return false;
+        try {
+          var parsed = new URL(trimmed);
+          return parsed.protocol === "http:" || parsed.protocol === "https:";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      /**
+       * Ekstrak YouTube Video ID dari URL resmi youtube.com/watch?v=... atau youtu.be/...
+       * Menolak tautan YouTube Shorts agar tetap menjaga prinsip ceramah utuh.
+       */
+      function extractYoutubeInfo(rawUrl) {
+        var trimmed = String(rawUrl || "").trim();
+        if (!trimmed) {
+          return { id: "", error: "" };
+        }
+
+        var parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch (err) {
+          return { id: "", error: "Format URL YouTube tidak valid. Contoh: https://www.youtube.com/watch?v=XXXXXXXXXXX atau https://youtu.be/XXXXXXXXXXX" };
+        }
+
+        var host = parsed.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
+        var pathParts = parsed.pathname.split("/").filter(Boolean);
+        var videoId = "";
+
+        if (host === "youtu.be") {
+          videoId = pathParts[0] || "";
+        } else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+          if (pathParts[0] === "shorts") {
+            return {
+              id: "",
+              error: "Tautan YouTube Shorts tidak diperbolehkan. Wajib menggunakan tautan video ceramah utuh."
+            };
+          }
+          if (parsed.pathname === "/watch") {
+            videoId = parsed.searchParams.get("v") || "";
+          } else if (pathParts[0] === "live" || pathParts[0] === "embed") {
+            videoId = pathParts[1] || "";
+          }
+        } else {
+          return {
+            id: "",
+            error: "URL harus berasal dari domain youtube.com atau youtu.be."
+          };
+        }
+
+        if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+          return {
+            id: "",
+            error: "Video ID YouTube tidak ditemukan atau panjangnya tidak 11 karakter. Periksa kembali tautan YouTube Anda."
+          };
+        }
+
+        return { id: videoId, error: "" };
+      }
+
+      /**
+       * Parse format waktu MM:SS atau HH:MM:SS menjadi total detik.
+       * Mengembalikan null jika format tidak valid.
+       */
+      function parseTimestampToSeconds(raw) {
+        var cleaned = String(raw || "").trim();
+        if (!cleaned) return null;
+        var match = cleaned.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+        if (!match) return null;
+
+        var a = parseInt(match[1], 10);
+        var b = parseInt(match[2], 10);
+        var c = match[3] !== undefined ? parseInt(match[3], 10) : null;
+
+        if (c === null) {
+          // MM:SS
+          if (b > 59) return null;
+          return a * 60 + b;
+        }
+        // HH:MM:SS
+        if (b > 59 || c > 59) return null;
+        return a * 3600 + b * 60 + c;
+      }
+
+      function updateYoutubeStatus() {
+        var val = fYoutubeUrl.value.trim();
+        if (!val) {
+          youtubeStatus.hidden = true;
+          youtubeStatus.className = "";
+          youtubeStatus.textContent = "";
+          return;
+        }
+        var info = extractYoutubeInfo(val);
+        youtubeStatus.hidden = false;
+        if (info.id) {
+          youtubeStatus.className = "status-pill status-pill--ok";
+          youtubeStatus.textContent = "Video ID YouTube valid: " + info.id;
+        } else {
+          youtubeStatus.className = "status-pill status-pill--error";
+          youtubeStatus.textContent = info.error;
+        }
+      }
+
+      function updateParentFieldVisibility() {
+        var val = fTopicType.value;
+        var shouldShow = Boolean(val && val !== "ceramah-utuh");
+        parentArticleWrap.hidden = !shouldShow;
+      }
+
+      function updateContextCounter() {
+        var len = fContext.value.trim().length;
+        if (len >= 60) {
+          contextCounter.className = "counter-ok";
+          contextCounter.textContent = len + " karakter (memenuhi syarat minimal 60 karakter)";
+        } else {
+          contextCounter.className = "counter-warn";
+          contextCounter.textContent = len + " / 60 karakter minimum (kurang " + (60 - len) + " karakter)";
+        }
+      }
+
+      function getSummaryPoints() {
+        return fSummary.value
+          .split(/\r?\n/)
+          .map(function (line) {
+            return line.replace(/^[-*•\d.)\s]+/, "").trim();
+          })
+          .filter(Boolean);
+      }
+
+      function updateSummaryCounter() {
+        var count = getSummaryPoints().length;
+        if (count >= 3 && count <= 5) {
+          summaryCounter.className = "counter-ok";
+          summaryCounter.textContent = count + " poin (ideal 3–5 poin)";
+        } else if (count > 5) {
+          summaryCounter.className = "counter-warn";
+          summaryCounter.textContent = count + " poin (disarankan ringkas maksimal 5 poin)";
+        } else {
+          summaryCounter.className = "counter-warn";
+          summaryCounter.textContent = count + " poin (wajib minimal 3 poin)";
+        }
+      }
+
+      function createChapterRow(data) {
+        var item = document.createElement("div");
+        item.className = "repeater-item";
+        item.setAttribute("data-chapter-row", "true");
+
+        item.innerHTML =
+          '<div class="repeater-item-top">' +
+            '<span>Bab Rentang Argumen</span>' +
+            '<button class="btn btn-danger-ghost" type="button" data-remove-row="true">Hapus</button>' +
+          '</div>' +
+          '<div class="chapter-grid">' +
+            '<div>' +
+              '<label class="field-label">Menit Mulai <span class="req">*</span></label>' +
+              '<input type="text" data-ch-start placeholder="04:15 atau 01:04:15">' +
+            '</div>' +
+            '<div>' +
+              '<label class="field-label">Menit Selesai <span class="req">*</span></label>' +
+              '<input type="text" data-ch-end placeholder="12:40 atau 01:12:40">' +
+            '</div>' +
+            '<div class="span-2">' +
+              '<label class="field-label">Judul Bab Bahasan <span class="req">*</span></label>' +
+              '<input type="text" data-ch-title placeholder="Contoh: Pengantar Kaidah Syukur dan Tafsir QS. Ibrahim: 7">' +
+            '</div>' +
+            '<div class="span-2">' +
+              '<label class="field-label">Keterangan Konteks Bab (Opsional)</label>' +
+              '<input type="text" data-ch-desc placeholder="Ringkasan singkat alur argumen pada rentang menit ini">' +
+            '</div>' +
+          '</div>' +
+          '<p class="help-text" data-ch-preview>Detik awal otomatis (data-start): belum diisi</p>';
+
+        var startInput = item.querySelector("[data-ch-start]");
+        var endInput = item.querySelector("[data-ch-end]");
+        var titleInput = item.querySelector("[data-ch-title]");
+        var descInput = item.querySelector("[data-ch-desc]");
+        var previewEl = item.querySelector("[data-ch-preview]");
+
+        if (data) {
+          startInput.value = data.start || "";
+          endInput.value = data.end || "";
+          titleInput.value = data.title || "";
+          descInput.value = data.desc || "";
+        }
+
+        function refreshChapterPreview() {
+          var s = parseTimestampToSeconds(startInput.value);
+          var e = parseTimestampToSeconds(endInput.value);
+          if (!startInput.value.trim() && !endInput.value.trim()) {
+            previewEl.textContent = "Detik awal otomatis (data-start): belum diisi";
+            previewEl.style.color = "";
+            return;
+          }
+          if (s === null || e === null) {
+            previewEl.textContent = "Format waktu belum valid. Gunakan MM:SS atau HH:MM:SS.";
+            previewEl.style.color = "#B91C1C";
+            return;
+          }
+          if (e < s) {
+            previewEl.textContent = "Menit selesai harus lebih besar atau sama dengan menit mulai.";
+            previewEl.style.color = "#B91C1C";
+            return;
+          }
+          previewEl.textContent =
+            "Valid: rentang " + startInput.value.trim() + " \u2013 " + endInput.value.trim() + ' \u2192 data-start="' + s + '"';
+          previewEl.style.color = "#166534";
+        }
+
+        startInput.addEventListener("input", refreshChapterPreview);
+        endInput.addEventListener("input", refreshChapterPreview);
+        item.querySelector("[data-remove-row]").addEventListener("click", function () {
+          item.remove();
+        });
+
+        chapterList.appendChild(item);
+        refreshChapterPreview();
+      }
+
+      function createGlossaryRow(data) {
+        var item = document.createElement("div");
+        item.className = "repeater-item";
+        item.setAttribute("data-glossary-row", "true");
+
+        item.innerHTML =
+          '<div class="repeater-item-top">' +
+            '<span>Istilah Glosarium</span>' +
+            '<button class="btn btn-danger-ghost" type="button" data-remove-row="true">Hapus</button>' +
+          '</div>' +
+          '<div class="glossary-grid">' +
+            '<div>' +
+              '<label class="field-label">Istilah</label>' +
+              '<input type="text" data-gl-term placeholder="Contoh: Qanaah / Syarah / Nrimo">' +
+            '</div>' +
+            '<div>' +
+              '<label class="field-label">Asal Bahasa</label>' +
+              '<select data-gl-origin>' +
+                '<option value="Arab">Arab</option>' +
+                '<option value="Pesantren">Pesantren</option>' +
+                '<option value="Jawa">Jawa</option>' +
+                '<option value="Fiqih">Fiqih</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="span-2">' +
+              '<label class="field-label">Penjelasan Singkat</label>' +
+              '<input type="text" data-gl-def placeholder="Penjelasan mudah dipahami bagi pembaca umum">' +
+            '</div>' +
+          '</div>';
+
+        if (data) {
+          item.querySelector("[data-gl-term]").value = data.term || "";
+          item.querySelector("[data-gl-origin]").value = data.origin || "Arab";
+          item.querySelector("[data-gl-def]").value = data.def || "";
+        }
+
+        item.querySelector("[data-remove-row]").addEventListener("click", function () {
+          item.remove();
+        });
+
+        glossaryList.appendChild(item);
+      }
+
+      function collectChapters() {
+        var rows = chapterList.querySelectorAll("[data-chapter-row]");
+        var result = [];
+        for (var i = 0; i < rows.length; i++) {
+          result.push({
+            index: i + 1,
+            start: rows[i].querySelector("[data-ch-start]").value.trim(),
+            end: rows[i].querySelector("[data-ch-end]").value.trim(),
+            title: rows[i].querySelector("[data-ch-title]").value.trim(),
+            desc: rows[i].querySelector("[data-ch-desc]").value.trim()
+          });
+        }
+        return result;
+      }
+
+      function collectGlossary() {
+        var rows = glossaryList.querySelectorAll("[data-glossary-row]");
+        var result = [];
+        for (var i = 0; i < rows.length; i++) {
+          var term = rows[i].querySelector("[data-gl-term]").value.trim();
+          var origin = rows[i].querySelector("[data-gl-origin]").value.trim();
+          var def = rows[i].querySelector("[data-gl-def]").value.trim();
+          if (term || def) {
+            result.push({ term: term, origin: origin, def: def });
+          }
+        }
+        return result;
+      }
+
+      /**
+       * Konversi transkrip teks terstruktur (## H2, ### H3, > blockquote, paragraf normal)
+       * menjadi HTML bersih dan aman untuk Blogger.
+       */
+      function convertTranscriptToHtml(rawText) {
+        var lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n");
+        var blocks = [];
+        var paragraphBuffer = [];
+
+        function flushParagraph() {
+          if (!paragraphBuffer.length) return;
+          var joined = paragraphBuffer.join(" ").replace(/\s+/g, " ").trim();
+          if (joined) {
+            blocks.push("<p>" + escapeHtml(joined) + "</p>");
+          }
+          paragraphBuffer = [];
+        }
+
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line) {
+            flushParagraph();
+            continue;
+          }
+          if (line.indexOf("### ") === 0) {
+            flushParagraph();
+            blocks.push("<h3>" + escapeHtml(line.slice(4).trim()) + "</h3>");
+            continue;
+          }
+          if (line.indexOf("## ") === 0) {
+            flushParagraph();
+            blocks.push("<h2>" + escapeHtml(line.slice(3).trim()) + "</h2>");
+            continue;
+          }
+          if (line.indexOf("> ") === 0) {
+            flushParagraph();
+            blocks.push("<blockquote><p>" + escapeHtml(line.slice(2).trim()) + "</p></blockquote>");
+            continue;
+          }
+          paragraphBuffer.push(line);
+        }
+
+        flushParagraph();
+        return blocks.join("\n\n");
+      }
+
+      function validateForm() {
+        var errors = [];
+        var title = fTitle.value.trim();
+        var topicType = fTopicType.value.trim();
+        var duration = fDuration.value.trim();
+        var ytUrl = fYoutubeUrl.value.trim();
+        var ytInfo = extractYoutubeInfo(ytUrl);
+        var channel = fChannel.value.trim();
+        var parentUrl = fParentUrl.value.trim();
+        var context = fContext.value.trim();
+        var summaryPoints = getSummaryPoints();
+        var chapters = collectChapters();
+        var transcript = fTranscript.value.trim();
+        var glossary = collectGlossary();
+
+        var affName = fAffName.value.trim();
+        var affDesc = fAffDesc.value.trim();
+        var affCta = fAffCta.value.trim();
+        var affUrl = fAffUrl.value.trim();
+        var hasAnyAffiliate = Boolean(affName || affDesc || affCta || affUrl);
+
+        if (!title) errors.push("Judul Artikel wajib diisi.");
+        if (!topicType || !TOPIC_LABELS[topicType]) errors.push("Jenis Bahasan wajib dipilih.");
+        if (!ytUrl) {
+          errors.push("Tautan Video YouTube Ceramah Utuh wajib diisi.");
+        } else if (!ytInfo.id) {
+          errors.push("Tautan YouTube tidak valid: " + ytInfo.error);
+        }
+        if (!channel) errors.push("Nama Kanal Sumber Resmi wajib diisi.");
+        if (!duration) {
+          errors.push("Durasi Ceramah Utuh wajib diisi (contoh: 01:12:45).");
+        } else if (parseTimestampToSeconds(duration) === null) {
+          errors.push("Format Durasi Ceramah Utuh tidak valid. Gunakan MM:SS atau HH:MM:SS.");
+        }
+
+        if (parentUrl && !isValidHttpUrl(parentUrl)) {
+          errors.push("Tautan Artikel Induk harus berupa URL http:// atau https:// yang valid.");
+        }
+
+        if (context.length < 60) {
+          errors.push("Konteks Pengantar Wajib minimal 60 karakter (saat ini " + context.length + " karakter).");
+        }
+
+        if (summaryPoints.length < 3) {
+          errors.push("Intisari Utama wajib berisi minimal 3 poin ringkas (disarankan 3–5 poin).");
+        }
+
+        var validChapters = [];
+        if (chapters.length === 0) {
+          errors.push("Daftar Bab & Rentang Menit wajib diisi minimal 1 bab.");
+        } else {
+          for (var i = 0; i < chapters.length; i++) {
+            var ch = chapters[i];
+            var startSec = parseTimestampToSeconds(ch.start);
+            var endSec = parseTimestampToSeconds(ch.end);
+            if (!ch.start || !ch.end || !ch.title) {
+              errors.push("Bab #" + ch.index + ": menit mulai, menit selesai, dan judul bab wajib diisi.");
+            } else if (startSec === null || endSec === null) {
+              errors.push("Bab #" + ch.index + ": format waktu tidak valid (gunakan MM:SS atau HH:MM:SS).");
+            } else if (endSec < startSec) {
+              errors.push("Bab #" + ch.index + ": menit selesai tidak boleh lebih awal dari menit mulai.");
+            } else {
+              validChapters.push({
+                startSec: startSec,
+                startText: ch.start,
+                endText: ch.end,
+                title: ch.title,
+                desc: ch.desc
+              });
+            }
+          }
+        }
+
+        if (!transcript) {
+          errors.push("Kolom Transkrip / Uraian Terstruktur wajib diisi.");
+        }
+
+        for (var g = 0; g < glossary.length; g++) {
+          if (!glossary[g].term || !glossary[g].def) {
+            errors.push("Glosarium baris #" + (g + 1) + ": istilah dan penjelasan singkat harus keduanya terisi (atau hapus baris kosong).");
+          }
+        }
+
+        if (hasAnyAffiliate) {
+          if (!affName) errors.push("Kartu Afiliasi: Nama buku/produk wajib diisi jika bagian afiliasi digunakan.");
+          if (!affDesc) errors.push("Kartu Afiliasi: Deskripsi relevansi dengan ceramah wajib diisi.");
+          if (!affUrl || !isValidHttpUrl(affUrl)) {
+            errors.push("Kartu Afiliasi: URL afiliasi wajib berupa tautan http:// atau https:// yang valid.");
+          }
+        }
+
+        if (!chkFullSource.checked) {
+          errors.push("Checklist #1 wajib dicentang (sumber dari rekaman ceramah utuh).");
+        }
+        if (!chkVerifiedTerms.checked) {
+          errors.push("Checklist #2 wajib dicentang (istilah agama/ayat/kitab sudah disimak ulang).");
+        }
+        if (!chkNoTwist.checked) {
+          errors.push("Checklist #3 wajib dicentang (judul dan ringkasan tidak memelintir konteks).");
+        }
+
+        return {
+          errors: errors,
+          data: {
+            title: title,
+            topicType: topicType,
+            topicLabel: TOPIC_LABELS[topicType] || "Ceramah Utuh",
+            duration: duration,
+            videoId: ytInfo.id,
+            watchUrl: ytInfo.id ? "https://www.youtube.com/watch?v=" + ytInfo.id : "",
+            channel: channel,
+            parentUrl: topicType !== "ceramah-utuh" ? parentUrl : "",
+            context: context,
+            summaryPoints: summaryPoints,
+            chapters: validChapters,
+            transcript: transcript,
+            glossary: glossary,
+            affiliate: hasAnyAffiliate
+              ? {
+                  name: affName,
+                  desc: affDesc,
+                  cta: affCta || "Lihat Buku / Kitab Rujukan",
+                  url: affUrl
+                }
+              : null
+          }
+        };
+      }
+
+      function buildBloggerHtml(d) {
+        var parts = [];
+        var overallRange =
+          d.chapters.length > 0
+            ? d.chapters[0].startText + " \u2013 " + d.chapters[d.chapters.length - 1].endText + " (dari ceramah utuh " + d.duration + ")"
+            : "Utuh (" + d.duration + ")";
+
+        // 1. Kotak Baca dalam Konteks Utuh
+        var contextMetaLines = [
+          '    <p class="angb-context-meta-item"><strong>Kanal Sumber:</strong> ' + escapeHtml(d.channel) + "</p>",
+          '    <p class="angb-context-meta-item"><strong>Tautan Video Asli:</strong> <a href="' +
+            escapeHtml(d.watchUrl) +
+            '" target="_blank" rel="noopener noreferrer">Tonton Ceramah Utuh di YouTube &#8599;</a></p>',
+          '    <p class="angb-context-meta-item"><strong>Durasi Ceramah Utuh:</strong> ' + escapeHtml(d.duration) + "</p>"
+        ];
+
+        if (d.parentUrl) {
+          contextMetaLines.push(
+            '    <p class="angb-context-meta-item"><strong>Artikel Induk:</strong> <a href="' +
+              escapeHtml(d.parentUrl) +
+              '">Baca Transkrip Ceramah Utuh Induknya &#8594;</a></p>'
+          );
+        }
+
+        parts.push(
+          '<section class="angb-context-box" data-topic-type="' + escapeHtml(d.topicType) + '" aria-label="Kotak Baca dalam Konteks Utuh">\n' +
+          '  <div class="angb-context-header">\n' +
+          '    <p class="angb-context-heading">Baca dalam Konteks Utuh</p>\n' +
+          '    <span class="angb-topic-badge">' + escapeHtml(d.topicLabel) + "</span>\n" +
+          "  </div>\n" +
+          '  <div class="angb-context-meta">\n' +
+          contextMetaLines.join("\n") + "\n" +
+          "  </div>\n" +
+          '  <p class="angb-context-summary"><strong>Latar Pembahasan:</strong> ' + escapeHtml(d.context) + "</p>\n" +
+          "</section>"
+        );
+
+        // 2. Lite YouTube Embed Ceramah Utuh
+        parts.push(
+          '<div class="angb-video" id="video-ceramah-utama" data-youtube-id="' +
+            escapeHtml(d.videoId) +
+            '" data-title="' +
+            escapeHtml(d.title) +
+            '" data-channel="' +
+            escapeHtml(d.channel) +
+            '" data-duration="' +
+            escapeHtml(d.duration) +
+            '"></div>'
+        );
+
+        // 3. Navigasi Rentang Argumen Utuh
+        var chapterItems = d.chapters
+          .map(function (ch) {
+            var descHtml = ch.desc
+              ? '\n          <span class="angb-chapter-desc">' + escapeHtml(ch.desc) + "</span>"
+              : "";
+            return (
+              "    <li>\n" +
+              '      <button class="angb-chapter-btn" type="button" data-start="' +
+              ch.startSec +
+              '" data-target="#video-ceramah-utama">\n' +
+              '        <span class="angb-chapter-range">' +
+              escapeHtml(ch.startText) +
+              " &#8211; " +
+              escapeHtml(ch.endText) +
+              "</span>\n" +
+              '        <span class="angb-chapter-body">\n' +
+              '          <span class="angb-chapter-name">' +
+              escapeHtml(ch.title) +
+              "</span>" +
+              descHtml +
+              "\n        </span>\n" +
+              "      </button>\n" +
+              "    </li>"
+            );
+          })
+          .join("\n");
+
+        parts.push(
+          '<section class="angb-chapters" aria-label="Navigasi Rentang Argumen Utuh">\n' +
+          '  <div class="angb-chapters-header">\n' +
+          '    <h2 class="angb-chapters-title" data-toc-ignore="true">Navigasi Rentang Argumen Utuh</h2>\n' +
+          '    <p class="angb-chapters-subtitle">Pilih bab untuk menyimak video mulai dari pengantar argumen hingga selesai bahasan.</p>\n' +
+          "  </div>\n" +
+          '  <ul class="angb-chapter-list">\n' +
+          chapterItems +
+          "\n  </ul>\n" +
+          '  <p class="angb-chapters-note">Disarankan menyimak rentang pembahasan secara utuh agar tidak keliru menangkap konteks.</p>\n' +
+          "</section>"
+        );
+
+        // 4. Transkrip Terstruktur
+        parts.push(convertTranscriptToHtml(d.transcript));
+
+        // 5. Kotak Intisari Utama (.angb-summary-box)
+        var summaryLis = d.summaryPoints
+          .map(function (pt) {
+            return "      <li>" + escapeHtml(pt) + "</li>";
+          })
+          .join("\n");
+
+        parts.push(
+          '<section class="angb-summary-box" data-lecture-title="' +
+            escapeHtml(d.title) +
+            '" data-channel="' +
+            escapeHtml(d.channel) +
+            '" data-time-range="' +
+            escapeHtml(overallRange) +
+            '" aria-label="Intisari kajian berkonteks">\n' +
+          '  <div class="angb-summary-header">\n' +
+          '    <h3 class="angb-summary-title" data-toc-ignore="true">Intisari Utama Berkonteks</h3>\n' +
+          '    <span class="angb-summary-range">' + escapeHtml(overallRange) + "</span>\n" +
+          "  </div>\n" +
+          '  <div class="angb-summary-content">\n' +
+          "    <ul>\n" +
+          summaryLis +
+          "\n    </ul>\n" +
+          "  </div>\n" +
+          "</section>"
+        );
+
+        // 6. Glosarium Istilah (opsional)
+        if (d.glossary.length > 0) {
+          var glItems = d.glossary
+            .map(function (g) {
+              return (
+                '    <div class="angb-glossary-item">\n' +
+                '      <dt class="angb-glossary-term">' +
+                escapeHtml(g.term) +
+                ' <span class="angb-glossary-origin">' +
+                escapeHtml(g.origin) +
+                "</span></dt>\n" +
+                '      <dd class="angb-glossary-def">' +
+                escapeHtml(g.def) +
+                "</dd>\n" +
+                "    </div>"
+              );
+            })
+            .join("\n");
+
+          parts.push(
+            '<section class="angb-glossary" aria-label="Glosarium Istilah">\n' +
+            '  <h3 class="angb-glossary-title" data-toc-ignore="true">Glosarium Istilah Pesantren, Arab &amp; Jawa</h3>\n' +
+            '  <p class="angb-glossary-subtitle">Penjelasan singkat kosakata dalam pengajian agar tidak terjadi salah tafsir.</p>\n' +
+            '  <dl class="angb-glossary-list">\n' +
+            glItems +
+            "\n  </dl>\n" +
+            "</section>"
+          );
+        }
+
+        // 7. Kartu Rekomendasi Afiliasi Buku/Rujukan (opsional)
+        if (d.affiliate) {
+          parts.push(
+            '<aside class="angb-affiliate-card" aria-label="Rujukan buku terkait kajian">\n' +
+            '  <div class="angb-affiliate-top">\n' +
+            '    <span class="angb-affiliate-badge">Tautan Afiliasi</span>\n' +
+            '    <span class="angb-affiliate-kicker">Rujukan Terkait Kajian</span>\n' +
+            "  </div>\n" +
+            '  <h3 class="angb-affiliate-title" data-toc-ignore="true">' + escapeHtml(d.affiliate.name) + "</h3>\n" +
+            '  <p class="angb-affiliate-desc">' + escapeHtml(d.affiliate.desc) + "</p>\n" +
+            '  <div class="angb-affiliate-actions">\n' +
+            '    <a class="angb-affiliate-link" href="' +
+              escapeHtml(d.affiliate.url) +
+              '" rel="nofollow sponsored noopener" target="_blank">' +
+              escapeHtml(d.affiliate.cta) +
+              " &#8599;</a>\n" +
+            "  </div>\n" +
+            '  <p class="angb-affiliate-note">Tautan afiliasi: membantu biaya pengelolaan arsip tanpa tambahan biaya bagi Anda.</p>\n' +
+            "</aside>"
+          );
+        }
+
+        return parts.join("\n\n");
+      }
+
+      function showErrors(errors) {
+        errorList.innerHTML = "";
+        for (var i = 0; i < errors.length; i++) {
+          var li = document.createElement("li");
+          li.textContent = errors[i];
+          errorList.appendChild(li);
+        }
+        errorPanel.classList.add("is-visible");
+        errorPanel.focus();
+        errorPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function clearErrors() {
+        errorPanel.classList.remove("is-visible");
+        errorList.innerHTML = "";
+      }
+
+      function showDraftBanner(msg) {
+        draftBanner.textContent = msg;
+        draftBanner.classList.add("is-visible");
+        window.setTimeout(function () {
+          draftBanner.classList.remove("is-visible");
+        }, 4500);
+      }
+
+      function serializeDraft() {
+        return {
+          title: fTitle.value,
+          topicType: fTopicType.value,
+          duration: fDuration.value,
+          youtubeUrl: fYoutubeUrl.value,
+          channel: fChannel.value,
+          parentUrl: fParentUrl.value,
+          context: fContext.value,
+          summary: fSummary.value,
+          transcript: fTranscript.value,
+          affName: fAffName.value,
+          affDesc: fAffDesc.value,
+          affCta: fAffCta.value,
+          affUrl: fAffUrl.value,
+          chkFullSource: chkFullSource.checked,
+          chkVerifiedTerms: chkVerifiedTerms.checked,
+          chkNoTwist: chkNoTwist.checked,
+          chapters: collectChapters(),
+          glossary: collectGlossary()
+        };
+      }
+
+      function applyDraft(d) {
+        fTitle.value = d.title || "";
+        fTopicType.value = d.topicType || "";
+        fDuration.value = d.duration || "";
+        fYoutubeUrl.value = d.youtubeUrl || "";
+        fChannel.value = d.channel || "";
+        fParentUrl.value = d.parentUrl || "";
+        fContext.value = d.context || "";
+        fSummary.value = d.summary || "";
+        fTranscript.value = d.transcript || "";
+        fAffName.value = d.affName || "";
+        fAffDesc.value = d.affDesc || "";
+        fAffCta.value = d.affCta || "";
+        fAffUrl.value = d.affUrl || "";
+        chkFullSource.checked = Boolean(d.chkFullSource);
+        chkVerifiedTerms.checked = Boolean(d.chkVerifiedTerms);
+        chkNoTwist.checked = Boolean(d.chkNoTwist);
+
+        chapterList.innerHTML = "";
+        if (Array.isArray(d.chapters) && d.chapters.length) {
+          for (var i = 0; i < d.chapters.length; i++) {
+            createChapterRow(d.chapters[i]);
+          }
+        } else {
+          createChapterRow(null);
+        }
+
+        glossaryList.innerHTML = "";
+        if (Array.isArray(d.glossary) && d.glossary.length) {
+          for (var j = 0; j < d.glossary.length; j++) {
+            createGlossaryRow(d.glossary[j]);
+          }
+        }
+
+        updateYoutubeStatus();
+        updateParentFieldVisibility();
+        updateContextCounter();
+        updateSummaryCounter();
+      }
+
+      function saveDraftToStorage() {
+        try {
+          window.localStorage.setItem(DRAFT_KEY, JSON.stringify(serializeDraft()));
+          showDraftBanner("Draf berhasil disimpan di browser lokal Anda.");
+        } catch (err) {
+          showDraftBanner("Gagal menyimpan draf: penyimpanan browser sedang dibatasi.");
+        }
+      }
+
+      function loadDraftFromStorage() {
+        try {
+          var raw = window.localStorage.getItem(DRAFT_KEY);
+          if (!raw) {
+            createChapterRow(null);
+            return;
+          }
+          var parsed = JSON.parse(raw);
+          applyDraft(parsed);
+          showDraftBanner("Draf tersimpan sebelumnya berhasil dipulihkan otomatis.");
+        } catch (err) {
+          createChapterRow(null);
+        }
+      }
+
+      function resetAll() {
+        form.reset();
+        chapterList.innerHTML = "";
+        glossaryList.innerHTML = "";
+        createChapterRow(null);
+        clearErrors();
+        htmlOutput.value = "";
+        btnCopyHtml.disabled = true;
+        copyStatus.textContent = "Formulir telah dikosongkan.";
+        visualPreview.innerHTML =
+          '<p class="preview-empty">Pratinjau susunan artikel akan tampil di sini setelah validasi lulus dan kode HTML berhasil dibuat.</p>';
+        try {
+          window.localStorage.removeItem(DRAFT_KEY);
+        } catch (err) {
+          // Abaikan
+        }
+        updateYoutubeStatus();
+        updateParentFieldVisibility();
+        updateContextCounter();
+        updateSummaryCounter();
+      }
+
+      function copyHtmlToClipboard() {
+        var text = htmlOutput.value;
+        if (!text) return;
+
+        function onSuccess() {
+          copyStatus.textContent = "\u2713 Kode HTML berhasil disalin. Siap ditempel di mode Tampilan HTML Blogger.";
+          copyStatus.style.color = "#166534";
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+
+        function fallbackCopy() {
+          htmlOutput.select();
+          htmlOutput.setSelectionRange(0, htmlOutput.value.length);
+          try {
+            document.execCommand("copy");
+            onSuccess();
+          } catch (err) {
+            copyStatus.textContent = "Silakan tekan Ctrl+C pada kotak kode HTML di bawah.";
+            copyStatus.style.color = "#B91C1C";
+          }
+        }
+      }
+
+      // Event Listeners
+      fYoutubeUrl.addEventListener("input", updateYoutubeStatus);
+      fTopicType.addEventListener("change", updateParentFieldVisibility);
+      fContext.addEventListener("input", updateContextCounter);
+      fSummary.addEventListener("input", updateSummaryCounter);
+
+      document.getElementById("btn-add-chapter").addEventListener("click", function () {
+        createChapterRow(null);
+      });
+
+      document.getElementById("btn-add-glossary").addEventListener("click", function () {
+        createGlossaryRow(null);
+      });
+
+      document.getElementById("btn-save-draft").addEventListener("click", saveDraftToStorage);
+
+      document.getElementById("btn-reset-form").addEventListener("click", function () {
+        if (window.confirm("Kosongkan seluruh isian formulir dan hapus draf tersimpan?")) {
+          resetAll();
+        }
+      });
+
+      btnCopyHtml.addEventListener("click", copyHtmlToClipboard);
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var check = validateForm();
+        if (check.errors.length > 0) {
+          htmlOutput.value = "";
+          btnCopyHtml.disabled = true;
+          copyStatus.textContent = "Kode HTML belum dibuat karena masih ada syarat wajib yang belum lengkap.";
+          copyStatus.style.color = "#B91C1C";
+          visualPreview.innerHTML =
+            '<p class="preview-empty">Lengkapi seluruh daftar kekurangan di bagian atas untuk menghasilkan pratinjau dan kode HTML.</p>';
+          showErrors(check.errors);
+          return;
+        }
+
+        clearErrors();
+        var generatedHtml = buildBloggerHtml(check.data);
+        htmlOutput.value = generatedHtml;
+        btnCopyHtml.disabled = false;
+        copyStatus.textContent = "Kode HTML bersih siap disalin (" + generatedHtml.length + " karakter).";
+        copyStatus.style.color = "#166534";
+        visualPreview.innerHTML = generatedHtml;
+        saveDraftToStorage();
+      });
+
+      // Init
+      loadDraftFromStorage();
+      updateYoutubeStatus();
+      updateParentFieldVisibility();
+      updateContextCounter();
+      updateSummaryCounter();
+    })();
+  </script>
+</body>
+</html>

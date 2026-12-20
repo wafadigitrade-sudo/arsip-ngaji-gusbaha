@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:js='false' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.3.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta charset='UTF-8'/>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+    <meta content='#1B4332' name='theme-color'/>
+
+    <b:if cond='data:view.isHomepage'>
+      <title><data:blog.title.escaped/> &#8212; Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim</title>
+    <b:elseif cond='data:view.isError'/>
+      <title>Halaman Tidak Ditemukan | <data:blog.title.escaped/></title>
+    <b:else/>
+      <title><data:view.title.escaped/> | <data:blog.title.escaped/></title>
+    </b:if>
+
+    <b:if cond='data:view.description'>
+      <meta expr:content='data:view.description.escaped' name='description'/>
+    <b:elseif cond='data:blog.metaDescription'/>
+      <meta expr:content='data:blog.metaDescription.escaped' name='description'/>
+    <b:else/>
+      <meta content='Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim' name='description'/>
+    </b:if>
+
+    <link expr:href='data:view.url.canonical' rel='canonical'/>
+    <b:include data='blog' name='all-head-content'/>
+
+    <!-- Open Graph & Twitter Card -->
+    <meta content='id_ID' property='og:locale'/>
+    <meta expr:content='data:blog.title.escaped' property='og:site_name'/>
+    <meta expr:content='data:view.url.canonical' property='og:url'/>
+    <b:if cond='data:view.isPost'>
+      <meta content='article' property='og:type'/>
+      <meta expr:content='data:view.title.escaped' property='og:title'/>
+    <b:elseif cond='data:view.isHomepage'/>
+      <meta content='website' property='og:type'/>
+      <meta expr:content='data:blog.title.escaped' property='og:title'/>
+    <b:else/>
+      <meta content='website' property='og:type'/>
+      <meta expr:content='data:view.title.escaped' property='og:title'/>
+    </b:if>
+    <b:if cond='data:view.description'>
+      <meta expr:content='data:view.description.escaped' property='og:description'/>
+    <b:else/>
+      <meta content='Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim' property='og:description'/>
+    </b:if>
+    <b:if cond='data:view.featuredImage'>
+      <meta expr:content='data:view.featuredImage' property='og:image'/>
+      <meta content='summary_large_image' name='twitter:card'/>
+      <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+    <b:else/>
+      <meta content='summary' name='twitter:card'/>
+    </b:if>
+    <meta expr:content='data:view.title.escaped' name='twitter:title'/>
+    <b:if cond='data:view.description'>
+      <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+    <b:else/>
+      <meta content='Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim' name='twitter:description'/>
+    </b:if>
+
+    <!-- JSON-LD WebSite untuk Beranda -->
+    <b:if cond='data:view.isHomepage'>
+      <script type='application/ld+json'>
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "<data:blog.title.jsonEscaped/>",
+        "description": "Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim",
+        "url": "<data:blog.homepageUrl.canonical/>",
+        "inLanguage": "id-ID",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "<data:blog.homepageUrl.canonical/>search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+      </script>
+    </b:if>
+
+    <!-- CSS Kritis Minimal di dalam b:skin untuk mencegah Layout Shift (CLS) -->
+    <b:skin><![CDATA[
+  /*
+  -----------------------------------------------
+  Blogger Template Style
+  Name:     Arsip Ngaji Gus Baha (Hybrid v3)
+  Version:  1.0.0
+  AssetURL: https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha
+  -----------------------------------------------
+  */
+  :root{--color-bg:#FAF9F6;--color-surface:#FFFFFF;--color-primary:#1B4332;--color-accent:#B45309;--color-text:#1F2937;--color-text-secondary:#4B5563;--color-border:#E5E7EB;--reading-size:17px;--reading-line-height:1.75}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;padding:0;background-color:#FAF9F6;color:#1F2937;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden}
+  a{color:#1B4332}
+  .skip-link{position:absolute;left:-9999px}
+  .container{width:100%;max-width:1120px;margin:0 auto;padding:0 1rem}
+  .site-header{background:#FFFFFF;border-bottom:1px solid #E5E7EB;position:sticky;top:0;z-index:500}
+  .header-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.85rem 0}
+  .site-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700;line-height:1.2}
+  .site-title a{color:#1B4332;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:#1B4332;color:#FAF9F6;font-size:.95rem}
+  .site-tagline,.header-search-desktop,.site-nav-wrap{display:none}
+  .site-content{padding:1.25rem 0 3rem}
+  .content-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}
+  .article-shell,.post-card,.archive-hero{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;padding:1.25rem}
+  .post-body{font-size:var(--reading-size);line-height:var(--reading-line-height);max-width:68ch}
+  .site-footer{background:#1B4332;color:#E8F0EC;margin-top:2rem;padding:2.25rem 0 2rem}
+  .ad-slot[hidden]{display:none}
+  @media(min-width:768px){:root{--reading-size:18px}.site-tagline{display:block;margin:.2rem 0 0;font-size:.8125rem;color:#4B5563}}
+  @media(min-width:960px){.menu-toggle{display:none}.header-search-desktop{display:block;width:280px}.site-nav-wrap{display:block;border-top:1px solid #E5E7EB;background:#FCFBF8;padding:.4rem 0}.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem .35rem}}
+  @media(min-width:1024px){.content-grid{grid-template-columns:minmax(0,1fr) 310px;gap:2.5rem}}
+    ]]></b:skin>
+
+    <b:template-skin><![CDATA[
+  body#layout { background: #FAF9F6; }
+  body#layout .site-header, body#layout .site-footer { padding: 8px; }
+  body#layout .content-grid { display: flex; gap: 16px; }
+  body#layout #main-section { flex: 1 1 65%; }
+  body#layout #sidebar-section { flex: 1 1 32%; }
+    ]]></b:template-skin>
+
+    <!-- Stylesheet Utama dari GitHub Pages -->
+    <link href='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/css/style.css?v=1.0.0' rel='stylesheet' type='text/css'/>
+  </head>
+<body>
+  <a class='skip-link' href='#main-content'>Langsung ke isi bacaan</a>
+  <div aria-hidden='true' class='reading-progress' data-reading-progress='true'></div>
+
+  <header class='site-header' role='banner'>
+    <div class='container'>
+      <div class='header-top'>
+        <div class='site-brand'>
+          <p class='site-title'>
+            <a expr:href='data:blog.homepageUrl'>
+              <span aria-hidden='true' class='brand-mark'>A</span>
+              <span><data:blog.title/></span>
+            </a>
+          </p>
+          <p class='site-tagline'>Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim</p>
+        </div>
+
+        <div class='header-controls'>
+          <div class='header-search-desktop'>
+            <form action='/search' class='search-form' method='get' role='search'>
+              <label class='sr-only' for='search-input-desktop'>Cari transkrip atau tema kajian</label>
+              <input class='search-input' expr:value='data:view.isSearch ? data:view.search.query : &quot;&quot;' id='search-input-desktop' name='q' placeholder='Cari transkrip atau tema...' required='required' type='search'/>
+              <button class='search-button' type='submit'>Cari</button>
+            </form>
+          </div>
+
+          <button aria-controls='primary-navigation' aria-expanded='false' aria-label='Buka menu navigasi' class='menu-toggle' data-menu-toggle='true' type='button'>
+            <span aria-hidden='true' class='menu-toggle-icon'>
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label='Navigasi Kategori Utama' class='site-nav-wrap' id='primary-navigation'>
+      <div class='container'>
+        <div class='nav-search-mobile'>
+          <form action='/search' class='search-form' method='get' role='search'>
+            <label class='sr-only' for='search-input-mobile'>Cari transkrip atau tema kajian</label>
+            <input class='search-input' expr:value='data:view.isSearch ? data:view.search.query : &quot;&quot;' id='search-input-mobile' name='q' placeholder='Cari transkrip, kitab, atau anekdot...' required='required' type='search'/>
+            <button class='search-button' type='submit'>Cari</button>
+          </form>
+        </div>
+
+        <ul class='nav-list'>
+          <li><a class='nav-link' href='/search/label/Ceramah%20Utuh'>Ceramah Utuh</a></li>
+        <li><a class='nav-link' href='/search/label/Anekdot%20Utuh'>Anekdot Utuh</a></li>
+        <li><a class='nav-link' href='/search/label/Intisari%20Ngaji'>Intisari Ngaji</a></li>
+        <li><a class='nav-link' href='/search/label/Tafsir%20%26%20Kitab'>Tafsir &amp; Kitab</a></li>
+        <li><a class='nav-link' href='/search/label/Fiqih%20Keseharian'>Fiqih Keseharian</a></li>
+        <li><a class='nav-link' href='/search/label/Keluarga%20%26%20Hati'>Keluarga &amp; Hati</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Slot Monetisasi Etis: below_header (nonaktif secara default) -->
+  <div class='container'>
+    <aside aria-label='Iklan bawah tajuk' class='ad-slot ad-slot--below-header' data-ad-slot='below_header' hidden='hidden'></aside>
+  </div>
+
+  <div class='site-content'>
+    <div class='container'>
+      <div class='content-grid'>
+        <main class='site-main' id='main-content' role='main'>
+          <b:section class='main-section' id='main-section' maxwidgets='1' showaddelement='no'>
+            <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2'>
+              <b:includable id='main' var='this'>
+                <b:if cond='data:view.isError'>
+                  <section class='archive-hero'>
+                    <span class='archive-eyebrow'>Galat 404</span>
+                    <h1 class='archive-heading'>Halaman Tidak Ditemukan</h1>
+                    <p class='archive-subtitle'>Maaf, arsip atau tautan yang Anda tuju tidak tersedia atau telah dipindahkan. Silakan gunakan kolom pencarian di atas atau kembali ke beranda pustaka.</p>
+                    <p style='margin-top:1rem;margin-bottom:0;'><a class='btn-outline' expr:href='data:blog.homepageUrl'>Kembali ke Beranda</a></p>
+                  </section>
+                <b:elseif cond='data:view.isSingleItem'/>
+                  <b:loop values='data:posts' var='post'>
+                    <b:include data='post' name='breadcrumb'/>
+                    <b:if cond='data:view.isPost'>
+                      <b:include data='post' name='postSingle'/>
+                    <b:else/>
+                      <b:include data='post' name='pageSingle'/>
+                    </b:if>
+                  </b:loop>
+                <b:else/>
+                  <b:include name='archiveHeader'/>
+                  <b:if cond='data:posts.empty'>
+                    <div class='empty-state'>
+                      <p>Belum ada arsip yang cocok dengan pencarian atau kategori ini.</p>
+                      <a class='btn-outline' expr:href='data:blog.homepageUrl'>Lihat Semua Arsip</a>
+                    </div>
+                  <b:else/>
+                    <div class='post-list'>
+                      <b:loop values='data:posts' var='post'>
+                        <b:include data='post' name='postCard'/>
+                      </b:loop>
+                    </div>
+                    <b:include name='postPager'/>
+                  </b:if>
+                </b:if>
+              </b:includable>
+
+              <!-- Header Beranda / Kategori / Pencarian / Arsip (Satu H1 per halaman) -->
+              <b:includable id='archiveHeader'>
+                <b:if cond='data:view.isHomepage'>
+                  <section class='archive-hero'>
+                    <span class='archive-eyebrow'>Pustaka Arsip Independen</span>
+                    <h1 class='archive-heading'><data:blog.title/></h1>
+                    <p class='archive-subtitle'>Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim. Disusun tenang agar mudah dibaca utuh, ditelusuri per tema, dan dirujuk kembali kapan saja.</p>
+                  </section>
+                <b:elseif cond='data:view.isLabelSearch'/>
+                  <nav aria-label='Breadcrumb' class='breadcrumb'>
+                    <ol class='breadcrumb-list'>
+                      <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+                      <li class='breadcrumb-item'><span class='breadcrumb-current'><data:view.search.label/></span></li>
+                    </ol>
+                  </nav>
+                  <section class='archive-hero'>
+                    <span class='archive-eyebrow'>Kategori Pustaka</span>
+                    <h1 class='archive-heading'><data:view.search.label/></h1>
+                    <p class='archive-subtitle'>Kumpulan transkrip, intisari, dan catatan kajian dalam kategori <data:view.search.label/>.</p>
+                  </section>
+                <b:elseif cond='data:view.isSearch'/>
+                  <nav aria-label='Breadcrumb' class='breadcrumb'>
+                    <ol class='breadcrumb-list'>
+                      <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+                      <li class='breadcrumb-item'><span class='breadcrumb-current'>Pencarian</span></li>
+                    </ol>
+                  </nav>
+                  <section class='archive-hero'>
+                    <span class='archive-eyebrow'>Hasil Pencarian</span>
+                    <h1 class='archive-heading'>Kata kunci: &quot;<data:view.search.query/>&quot;</h1>
+                    <p class='archive-subtitle'>Menampilkan arsip kajian dan transkrip yang relevan dengan kata kunci pencarian Anda.</p>
+                  </section>
+                <b:else/>
+                  <nav aria-label='Breadcrumb' class='breadcrumb'>
+                    <ol class='breadcrumb-list'>
+                      <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+                      <li class='breadcrumb-item'><span class='breadcrumb-current'>Arsip</span></li>
+                    </ol>
+                  </nav>
+                  <section class='archive-hero'>
+                    <span class='archive-eyebrow'>Arsip Kronologis</span>
+                    <h1 class='archive-heading'><data:view.title/></h1>
+                    <p class='archive-subtitle'>Daftar catatan dan transkrip kajian berdasarkan periode publikasi.</p>
+                  </section>
+                </b:if>
+              </b:includable>
+
+              <!-- Breadcrumb Visual Halaman Artikel & Halaman Statis -->
+              <b:includable id='breadcrumb' var='post'>
+                <nav aria-label='Breadcrumb' class='breadcrumb'>
+                  <ol class='breadcrumb-list'>
+                    <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+                    <b:if cond='data:post.labels and data:post.labels.first'>
+                      <li class='breadcrumb-item'>
+                        <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                      </li>
+                    </b:if>
+                    <li class='breadcrumb-item'><span aria-current='page' class='breadcrumb-current'><data:post.title/></span></li>
+                  </ol>
+                </nav>
+              </b:includable>
+
+              <!-- Kartu Artikel pada Indeks / Label / Pencarian -->
+              <b:includable id='postCard' var='post'>
+                <article class='post-card'>
+                  <div class='post-card-meta'>
+                    <b:if cond='data:post.labels and data:post.labels.first'>
+                      <a class='label-pill' expr:href='data:post.labels.first.url' rel='tag'><data:post.labels.first.name/></a>
+                    </b:if>
+                    <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                  </div>
+
+                  <h2 class='post-card-title'>
+                    <a expr:href='data:post.url'><data:post.title/></a>
+                  </h2>
+
+                  <p class='post-card-excerpt'>
+                    <b:eval expr='snippet(data:post.body, { length: 185, links: false, linebreaks: false })'/>
+                  </p>
+
+                  <div class='post-card-footer'>
+                    <a class='read-more-link' expr:href='data:post.url'>Baca Transkrip</a>
+                  </div>
+                </article>
+              </b:includable>
+
+              <!-- Tampilan Halaman Artikel Utuh (Single Post) + JSON-LD BlogPosting -->
+              <b:includable id='postSingle' var='post'>
+                <script type='application/ld+json'>
+                {
+                  "@context": "https://schema.org",
+                  "@type": "BlogPosting",
+                  "headline": "<data:post.title.jsonEscaped/>",
+                  "description": "<b:eval expr='data:view.description ? data:view.description.jsonEscaped : data:post.snippets.short.jsonEscaped'/>",
+                  <b:if cond='data:post.featuredImage'>"image": "<data:post.featuredImage.jsonEscaped/>",</b:if>
+                  "datePublished": "<data:post.date.iso8601/>",
+                  "dateModified": "<b:eval expr='data:post.lastUpdated ? data:post.lastUpdated.iso8601 : data:post.date.iso8601'/>",
+                  "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "<data:post.url.canonical/>"
+                  },
+                  "author": {
+                    "@type": "Organization",
+                    "name": "<data:blog.title.jsonEscaped/>"
+                  },
+                  "publisher": {
+                    "@type": "Organization",
+                    "name": "<data:blog.title.jsonEscaped/>"
+                  },
+                  "inLanguage": "id-ID"
+                }
+                </script>
+
+                <article class='article-shell'>
+                  <header class='post-header'>
+                    <b:if cond='data:post.labels'>
+                      <div class='post-labels'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='label-pill' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+
+                    <h1 class='post-title'><data:post.title/></h1>
+
+                    <div class='post-meta-bar'>
+                      <div class='post-meta-items'>
+                        <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                        <span class='meta-dot' data-reading-time='true'>Transkrip Kajian</span>
+                      </div>
+
+                      <div aria-label='Pengaturan ukuran huruf bacaan' class='reader-controls' role='group'>
+                        <button aria-label='Perkecil ukuran huruf' aria-pressed='false' class='reader-btn' data-font-choice='sm' type='button'>A-</button>
+                        <button aria-label='Ukuran huruf normal' aria-pressed='true' class='reader-btn' data-font-choice='md' type='button'>A</button>
+                        <button aria-label='Perbesar ukuran huruf' aria-pressed='false' class='reader-btn' data-font-choice='lg' type='button'>A+</button>
+                      </div>
+                    </div>
+                  </header>
+
+                  <!-- Daftar Isi Otomatis untuk Transkrip Panjang -->
+                  <div class='toc-box' data-toc-container='true' hidden='hidden'>
+                    <details open='open'>
+                      <summary class='toc-summary'>Daftar Isi Transkrip</summary>
+                      <ol class='toc-list' data-toc-list='true'></ol>
+                    </details>
+                  </div>
+
+                  <!-- Isi Artikel / Transkrip (slot mid_article disisipkan otomatis bila >= 6 paragraf) -->
+                  <div class='post-body'>
+                    <data:post.body/>
+                  </div>
+
+                  <!-- Slot Monetisasi Etis: after_article (setelah transkrip, sebelum tombol lapor koreksi) -->
+                  <aside aria-label='Iklan akhir artikel' class='ad-slot ad-slot--after-article' data-ad-slot='after_article' hidden='hidden'></aside>
+
+                  <!-- Bar Bagikan ke WhatsApp (Judul + Pengingat Konteks + URL) -->
+                  <aside aria-label='Bagikan artikel secara utuh' class='angb-share-bar'>
+                    <p class='angb-share-copy'>
+                      <strong>Bagikan Kajian Utuh</strong>
+                      Tautan yang dibagikan menyertakan judul artikel dan pengingat konteks, bukan potongan kalimat pendek.
+                    </p>
+                    <a class='btn-whatsapp' data-share-whatsapp='true' href='https://api.whatsapp.com/send' rel='noopener noreferrer' target='_blank'>Bagikan ke WhatsApp</a>
+                  </aside>
+
+                  <!-- Kotak Lapor Kekeliruan / Salah Konteks -->
+                  <aside aria-label='Lapor kekeliruan atau salah konteks' class='correction-box'>
+                    <p class='correction-box-text'>
+                      <strong>Menemukan kekeliruan transkrip, rujukan kitab, atau salah konteks?</strong>
+                      Bantu kami menjaga ketelitian arsip independen ini dengan mengirimkan koreksi kepada redaksi.
+                    </p>
+                    <a class='btn-report' data-report-link='true' href='mailto:redaksi.arsipngajigusbaha@gmail.com?subject=Koreksi%20Transkrip%20-%20Arsip%20Ngaji%20Gus%20Baha'>Lapor Kekeliruan / Salah Konteks</a>
+                  </aside>
+
+                  <b:include name='postPager'/>
+                </article>
+
+                <b:if cond='data:post.allowComments'>
+                  <b:include data='post' name='postComments'/>
+                </b:if>
+              </b:includable>
+
+              <!-- Tampilan Halaman Statis (Tentang Kami, Kontak, Kebijakan Privasi, Disclaimer) -->
+              <b:includable id='pageSingle' var='post'>
+                <article class='article-shell'>
+                  <header class='post-header'>
+                    <h1 class='post-title'><data:post.title/></h1>
+                  </header>
+                  <div class='post-body'>
+                    <data:post.body/>
+                  </div>
+                </article>
+              </b:includable>
+
+              <!-- Navigasi Halaman Berikutnya / Sebelumnya -->
+              <b:includable id='postPager'>
+                <nav aria-label='Navigasi halaman' class='blog-pager'>
+                  <div>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='pager-link' expr:href='data:newerPageUrl' rel='prev'>&#8592; Lebih Baru</a>
+                    </b:if>
+                  </div>
+                  <a class='pager-home' expr:href='data:blog.homepageUrl'>Beranda</a>
+                  <div>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='pager-link' expr:href='data:olderPageUrl' rel='next'>Lebih Lama &#8594;</a>
+                    </b:if>
+                  </div>
+                </nav>
+              </b:includable>
+
+              <!-- Komentar Bawaan Blogger -->
+              <b:includable id='postComments' var='post'>
+                <section class='comments-section' id='comments'>
+                  <h2 class='comments-title'>Diskusi Pembaca (<data:post.numberOfComments/>)</h2>
+                  <b:if cond='data:post.embedCommentForm'>
+                    <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'></a>
+                    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='260' id='comment-editor' name='comment-editor' title='Formulir Komentar' width='100%'></iframe>
+                  <b:else/>
+                    <p class='sidebar-text'>Silakan tinggalkan catatan atau koreksi melalui tautan komentar Blogger atau tombol Lapor Kekeliruan / Salah Konteks di atas.</p>
+                  </b:if>
+                </section>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </main>
+        <aside aria-label='Bilah Sisi Pustaka' class='site-sidebar' id='sidebar' role='complementary'>
+          <b:section class='sidebar-section' id='sidebar-section' showaddelement='yes'>
+            <b:widget id='HTML1' locked='false' title='Tentang Pustaka' type='HTML' version='2'>
+              <b:widget-settings>
+                <b:widget-setting name='content'>Pustaka arsip independen yang menghimpun transkrip ceramah utuh, konteks bahasan kitab, dan anekdot KH. Bahauddin Nursalim (Gus Baha) agar nyaman dibaca ulang.</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <h2 class='sidebar-title'><data:title/></h2>
+                <p class='sidebar-text'><data:content/></p>
+                <p class='sidebar-text'><a href='/p/tentang-kami.html'>Pelajari prinsip penyuntingan kami &#8594;</a></p>
+              </b:includable>
+            </b:widget>
+
+            <b:widget id='Label1' locked='false' title='Kategori Utama' type='Label' version='2'>
+              <b:widget-settings>
+                <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+                <b:widget-setting name='display'>LIST</b:widget-setting>
+                <b:widget-setting name='selectedLabelsList'/>
+                <b:widget-setting name='showType'>ALL</b:widget-setting>
+                <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <h2 class='sidebar-title'><data:title/></h2>
+                <b:if cond='data:labels.notEmpty'>
+                  <ul class='category-list'>
+                    <b:loop values='data:labels' var='label'>
+                      <li>
+                        <a expr:href='data:label.url'>
+                          <span><data:label.name/></span>
+                          <span class='category-count'><data:label.count/></span>
+                        </a>
+                      </li>
+                    </b:loop>
+                  </ul>
+                <b:else/>
+                  <ul class='category-list'>
+                    <li><a href='/search/label/Ceramah%20Utuh'><span>Ceramah Utuh</span></a></li>
+            <li><a href='/search/label/Anekdot%20Utuh'><span>Anekdot Utuh</span></a></li>
+            <li><a href='/search/label/Intisari%20Ngaji'><span>Intisari Ngaji</span></a></li>
+            <li><a href='/search/label/Tafsir%20%26%20Kitab'><span>Tafsir &amp; Kitab</span></a></li>
+            <li><a href='/search/label/Fiqih%20Keseharian'><span>Fiqih Keseharian</span></a></li>
+            <li><a href='/search/label/Keluarga%20%26%20Hati'><span>Keluarga &amp; Hati</span></a></li>
+                  </ul>
+                </b:if>
+              </b:includable>
+            </b:widget>
+
+            <b:widget id='PopularPosts1' locked='false' title='Bacaan Pilihan' type='PopularPosts' version='2'>
+              <b:widget-settings>
+                <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+                <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+                <b:widget-setting name='showSnippets'>false</b:widget-setting>
+                <b:widget-setting name='timeRange'>LAST_MONTH</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <h2 class='sidebar-title'><data:title/></h2>
+                <b:if cond='data:posts.notEmpty'>
+                  <ul class='popular-list'>
+                    <b:loop values='data:posts' var='post'>
+                      <li>
+                        <a class='popular-item-title' expr:href='data:post.url'><data:post.title/></a>
+                        <span class='popular-item-meta'><data:post.date/></span>
+                      </li>
+                    </b:loop>
+                  </ul>
+                <b:else/>
+                  <p class='sidebar-text'>Daftar bacaan pilihan akan tampil otomatis setelah arsip mulai dibaca pengunjung.</p>
+                </b:if>
+              </b:includable>
+            </b:widget>
+
+            <b:widget id='HTML2' locked='false' title='Bantu Jaga Ketelitian' type='HTML' version='2'>
+              <b:widget-settings>
+                <b:widget-setting name='content'>Jika Anda mendapati kekeliruan kutipan ayat, nama kitab, atau konteks ucapan dalam transkrip, silakan kirim laporan koreksi.</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <h2 class='sidebar-title'><data:title/></h2>
+                <p class='sidebar-text'><data:content/></p>
+                <a class='btn-outline' data-report-link='true' href='mailto:redaksi.arsipngajigusbaha@gmail.com?subject=Koreksi%20Transkrip%20-%20Arsip%20Ngaji%20Gus%20Baha'>Lapor Kekeliruan / Salah Konteks</a>
+              </b:includable>
+            </b:widget>
+          </b:section>
+
+          <!-- Slot Monetisasi Etis: sidebar_desktop (khusus desktop, nonaktif secara default) -->
+          <aside aria-label='Iklan bilah sisi desktop' class='ad-slot ad-slot--sidebar-desktop' data-ad-slot='sidebar_desktop' hidden='hidden'></aside>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <footer class='site-footer' role='contentinfo'>
+    <div class='container'>
+      <div class='footer-grid'>
+        <div>
+          <p class='footer-brand'>Arsip Ngaji Gus Baha</p>
+          <p class='footer-disclaimer'>
+            <strong>Pernyataan Arsip Independen:</strong> Situs ini adalah arsip independen yang dikelola secara mandiri oleh pembaca sebagai pustaka transkrip dan dokumentasi kajian, dan <strong>bukan</strong> merupakan situs resmi KH. Bahauddin Nursalim (Gus Baha) maupun pondok pesantren terkait.
+          </p>
+        </div>
+
+        <div>
+          <h2 class='footer-heading'>Informasi &amp; Tata Kelola</h2>
+          <ul class='footer-links'>
+            <li><a href='/p/tentang-kami.html'>Tentang Kami</a></li>
+            <li><a href='/p/kontak.html'>Kontak</a></li>
+            <li><a href='/p/kebijakan-privasi.html'>Kebijakan Privasi</a></li>
+            <li><a href='/p/disclaimer.html'>Disclaimer</a></li>
+          </ul>
+
+          <div class='footer-report-wrap'>
+            <a class='footer-report-link' data-report-link='true' href='mailto:redaksi.arsipngajigusbaha@gmail.com?subject=Koreksi%20Transkrip%20-%20Arsip%20Ngaji%20Gus%20Baha'>Lapor Koreksi Transkrip</a>
+          </div>
+        </div>
+      </div>
+
+      <div class='footer-bottom'>
+        <span>&#169; Arsip Ngaji Gus Baha &#8212; Pustaka Ceramah Utuh, Transkrip Berkonteks, dan Anekdot KH. Bahauddin Nursalim</span>
+        <span>Kontak Redaksi: redaksi.arsipngajigusbaha@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <button aria-label='Kembali ke atas halaman' class='back-to-top' data-back-to-top='true' title='Kembali ke atas' type='button'>&#8593;</button>
+
+  <!-- Konfigurasi Terpusat untuk Script Eksternal -->
+  <script type='text/javascript'>
+  //<![CDATA[
+  window.ArsipNgajiConfig = {
+    siteName: "Arsip Ngaji Gus Baha",
+    assetVersion: "1.0.0",
+    contactEmail: "redaksi.arsipngajigusbaha@gmail.com",
+    reportFormUrl: ""
+  };
+  //]]>
+  </script>
+
+  <!-- Script Modular dari GitHub Pages -->
+  <script defer='defer' src='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/js/app.js?v=1.0.0' type='text/javascript'></script>
+  <script defer='defer' src='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/js/monetization.js?v=1.0.0' type='text/javascript'></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:js='false' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.3.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+{{HEAD}}
+<body>
+{{HEADER}}
+
+  <!-- Slot Monetisasi Etis: below_header (nonaktif secara default) -->
+  <div class='container'>
+    <aside aria-label='Iklan bawah tajuk' class='ad-slot ad-slot--below-header' data-ad-slot='below_header' hidden='hidden'></aside>
+  </div>
+
+  <div class='site-content'>
+    <div class='container'>
+      <div class='content-grid'>
+{{MAIN}}
+{{SIDEBAR}}
+      </div>
+    </div>
+  </div>
+
+{{FOOTER}}
+
+  <!-- Konfigurasi Terpusat untuk Script Eksternal -->
+  <script type='text/javascript'>
+  //<![CDATA[
+  window.ArsipNgajiConfig = {
+    siteName: "{{SITE_NAME_JS}}",
+    assetVersion: "{{ASSET_VERSION_JS}}",
+    contactEmail: "{{CONTACT_EMAIL_JS}}",
+    reportFormUrl: "{{REPORT_FORM_URL_JS}}"
+  };
+  //]]>
+  </script>
+
+  <!-- Script Modular dari GitHub Pages -->
+  <script defer='defer' src='{{ASSET_BASE_URL}}/js/app.js?v={{ASSET_VERSION}}' type='text/javascript'></script>
+  <script defer='defer' src='{{ASSET_BASE_URL}}/js/monetization.js?v={{ASSET_VERSION}}' type='text/javascript'></script>
+</body>
+</html>

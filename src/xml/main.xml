@@ -1,0 +1,263 @@
+<main class='site-main' id='main-content' role='main'>
+  <b:section class='main-section' id='main-section' maxwidgets='1' showaddelement='no'>
+    <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2'>
+      <b:includable id='main' var='this'>
+        <b:if cond='data:view.isError'>
+          <section class='archive-hero'>
+            <span class='archive-eyebrow'>Galat 404</span>
+            <h1 class='archive-heading'>Halaman Tidak Ditemukan</h1>
+            <p class='archive-subtitle'>Maaf, arsip atau tautan yang Anda tuju tidak tersedia atau telah dipindahkan. Silakan gunakan kolom pencarian di atas atau kembali ke beranda pustaka.</p>
+            <p style='margin-top:1rem;margin-bottom:0;'><a class='btn-outline' expr:href='data:blog.homepageUrl'>Kembali ke Beranda</a></p>
+          </section>
+        <b:elseif cond='data:view.isSingleItem'/>
+          <b:loop values='data:posts' var='post'>
+            <b:include data='post' name='breadcrumb'/>
+            <b:if cond='data:view.isPost'>
+              <b:include data='post' name='postSingle'/>
+            <b:else/>
+              <b:include data='post' name='pageSingle'/>
+            </b:if>
+          </b:loop>
+        <b:else/>
+          <b:include name='archiveHeader'/>
+          <b:if cond='data:posts.empty'>
+            <div class='empty-state'>
+              <p>Belum ada arsip yang cocok dengan pencarian atau kategori ini.</p>
+              <a class='btn-outline' expr:href='data:blog.homepageUrl'>Lihat Semua Arsip</a>
+            </div>
+          <b:else/>
+            <div class='post-list'>
+              <b:loop values='data:posts' var='post'>
+                <b:include data='post' name='postCard'/>
+              </b:loop>
+            </div>
+            <b:include name='postPager'/>
+          </b:if>
+        </b:if>
+      </b:includable>
+
+      <!-- Header Beranda / Kategori / Pencarian / Arsip (Satu H1 per halaman) -->
+      <b:includable id='archiveHeader'>
+        <b:if cond='data:view.isHomepage'>
+          <section class='archive-hero'>
+            <span class='archive-eyebrow'>Pustaka Arsip Independen</span>
+            <h1 class='archive-heading'><data:blog.title/></h1>
+            <p class='archive-subtitle'>{{TAGLINE}}. Disusun tenang agar mudah dibaca utuh, ditelusuri per tema, dan dirujuk kembali kapan saja.</p>
+          </section>
+        <b:elseif cond='data:view.isLabelSearch'/>
+          <nav aria-label='Breadcrumb' class='breadcrumb'>
+            <ol class='breadcrumb-list'>
+              <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+              <li class='breadcrumb-item'><span class='breadcrumb-current'><data:view.search.label/></span></li>
+            </ol>
+          </nav>
+          <section class='archive-hero'>
+            <span class='archive-eyebrow'>Kategori Pustaka</span>
+            <h1 class='archive-heading'><data:view.search.label/></h1>
+            <p class='archive-subtitle'>Kumpulan transkrip, intisari, dan catatan kajian dalam kategori <data:view.search.label/>.</p>
+          </section>
+        <b:elseif cond='data:view.isSearch'/>
+          <nav aria-label='Breadcrumb' class='breadcrumb'>
+            <ol class='breadcrumb-list'>
+              <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+              <li class='breadcrumb-item'><span class='breadcrumb-current'>Pencarian</span></li>
+            </ol>
+          </nav>
+          <section class='archive-hero'>
+            <span class='archive-eyebrow'>Hasil Pencarian</span>
+            <h1 class='archive-heading'>Kata kunci: &quot;<data:view.search.query/>&quot;</h1>
+            <p class='archive-subtitle'>Menampilkan arsip kajian dan transkrip yang relevan dengan kata kunci pencarian Anda.</p>
+          </section>
+        <b:else/>
+          <nav aria-label='Breadcrumb' class='breadcrumb'>
+            <ol class='breadcrumb-list'>
+              <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+              <li class='breadcrumb-item'><span class='breadcrumb-current'>Arsip</span></li>
+            </ol>
+          </nav>
+          <section class='archive-hero'>
+            <span class='archive-eyebrow'>Arsip Kronologis</span>
+            <h1 class='archive-heading'><data:view.title/></h1>
+            <p class='archive-subtitle'>Daftar catatan dan transkrip kajian berdasarkan periode publikasi.</p>
+          </section>
+        </b:if>
+      </b:includable>
+
+      <!-- Breadcrumb Visual Halaman Artikel & Halaman Statis -->
+      <b:includable id='breadcrumb' var='post'>
+        <nav aria-label='Breadcrumb' class='breadcrumb'>
+          <ol class='breadcrumb-list'>
+            <li class='breadcrumb-item'><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+            <b:if cond='data:post.labels and data:post.labels.first'>
+              <li class='breadcrumb-item'>
+                <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+              </li>
+            </b:if>
+            <li class='breadcrumb-item'><span aria-current='page' class='breadcrumb-current'><data:post.title/></span></li>
+          </ol>
+        </nav>
+      </b:includable>
+
+      <!-- Kartu Artikel pada Indeks / Label / Pencarian -->
+      <b:includable id='postCard' var='post'>
+        <article class='post-card'>
+          <div class='post-card-meta'>
+            <b:if cond='data:post.labels and data:post.labels.first'>
+              <a class='label-pill' expr:href='data:post.labels.first.url' rel='tag'><data:post.labels.first.name/></a>
+            </b:if>
+            <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+          </div>
+
+          <h2 class='post-card-title'>
+            <a expr:href='data:post.url'><data:post.title/></a>
+          </h2>
+
+          <p class='post-card-excerpt'>
+            <b:eval expr='snippet(data:post.body, { length: 185, links: false, linebreaks: false })'/>
+          </p>
+
+          <div class='post-card-footer'>
+            <a class='read-more-link' expr:href='data:post.url'>Baca Transkrip</a>
+          </div>
+        </article>
+      </b:includable>
+
+      <!-- Tampilan Halaman Artikel Utuh (Single Post) + JSON-LD BlogPosting -->
+      <b:includable id='postSingle' var='post'>
+        <script type='application/ld+json'>
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "<data:post.title.jsonEscaped/>",
+          "description": "<b:eval expr='data:view.description ? data:view.description.jsonEscaped : data:post.snippets.short.jsonEscaped'/>",
+          <b:if cond='data:post.featuredImage'>"image": "<data:post.featuredImage.jsonEscaped/>",</b:if>
+          "datePublished": "<data:post.date.iso8601/>",
+          "dateModified": "<b:eval expr='data:post.lastUpdated ? data:post.lastUpdated.iso8601 : data:post.date.iso8601'/>",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "<data:post.url.canonical/>"
+          },
+          "author": {
+            "@type": "Organization",
+            "name": "<data:blog.title.jsonEscaped/>"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "<data:blog.title.jsonEscaped/>"
+          },
+          "inLanguage": "id-ID"
+        }
+        </script>
+
+        <article class='article-shell'>
+          <header class='post-header'>
+            <b:if cond='data:post.labels'>
+              <div class='post-labels'>
+                <b:loop values='data:post.labels' var='label'>
+                  <a class='label-pill' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                </b:loop>
+              </div>
+            </b:if>
+
+            <h1 class='post-title'><data:post.title/></h1>
+
+            <div class='post-meta-bar'>
+              <div class='post-meta-items'>
+                <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                <span class='meta-dot' data-reading-time='true'>Transkrip Kajian</span>
+              </div>
+
+              <div aria-label='Pengaturan ukuran huruf bacaan' class='reader-controls' role='group'>
+                <button aria-label='Perkecil ukuran huruf' aria-pressed='false' class='reader-btn' data-font-choice='sm' type='button'>A-</button>
+                <button aria-label='Ukuran huruf normal' aria-pressed='true' class='reader-btn' data-font-choice='md' type='button'>A</button>
+                <button aria-label='Perbesar ukuran huruf' aria-pressed='false' class='reader-btn' data-font-choice='lg' type='button'>A+</button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Daftar Isi Otomatis untuk Transkrip Panjang -->
+          <div class='toc-box' data-toc-container='true' hidden='hidden'>
+            <details open='open'>
+              <summary class='toc-summary'>Daftar Isi Transkrip</summary>
+              <ol class='toc-list' data-toc-list='true'></ol>
+            </details>
+          </div>
+
+          <!-- Isi Artikel / Transkrip (slot mid_article disisipkan otomatis bila >= 6 paragraf) -->
+          <div class='post-body'>
+            <data:post.body/>
+          </div>
+
+          <!-- Slot Monetisasi Etis: after_article (setelah transkrip, sebelum tombol lapor koreksi) -->
+          <aside aria-label='Iklan akhir artikel' class='ad-slot ad-slot--after-article' data-ad-slot='after_article' hidden='hidden'></aside>
+
+          <!-- Bar Bagikan ke WhatsApp (Judul + Pengingat Konteks + URL) -->
+          <aside aria-label='Bagikan artikel secara utuh' class='angb-share-bar'>
+            <p class='angb-share-copy'>
+              <strong>Bagikan Kajian Utuh</strong>
+              Tautan yang dibagikan menyertakan judul artikel dan pengingat konteks, bukan potongan kalimat pendek.
+            </p>
+            <a class='btn-whatsapp' data-share-whatsapp='true' href='https://api.whatsapp.com/send' rel='noopener noreferrer' target='_blank'>Bagikan ke WhatsApp</a>
+          </aside>
+
+          <!-- Kotak Lapor Kekeliruan / Salah Konteks -->
+          <aside aria-label='Lapor kekeliruan atau salah konteks' class='correction-box'>
+            <p class='correction-box-text'>
+              <strong>Menemukan kekeliruan transkrip, rujukan kitab, atau salah konteks?</strong>
+              Bantu kami menjaga ketelitian arsip independen ini dengan mengirimkan koreksi kepada redaksi.
+            </p>
+            <a class='btn-report' data-report-link='true' href='{{REPORT_URL}}'{{REPORT_TARGET_ATTR}}>Lapor Kekeliruan / Salah Konteks</a>
+          </aside>
+
+          <b:include name='postPager'/>
+        </article>
+
+        <b:if cond='data:post.allowComments'>
+          <b:include data='post' name='postComments'/>
+        </b:if>
+      </b:includable>
+
+      <!-- Tampilan Halaman Statis (Tentang Kami, Kontak, Kebijakan Privasi, Disclaimer) -->
+      <b:includable id='pageSingle' var='post'>
+        <article class='article-shell'>
+          <header class='post-header'>
+            <h1 class='post-title'><data:post.title/></h1>
+          </header>
+          <div class='post-body'>
+            <data:post.body/>
+          </div>
+        </article>
+      </b:includable>
+
+      <!-- Navigasi Halaman Berikutnya / Sebelumnya -->
+      <b:includable id='postPager'>
+        <nav aria-label='Navigasi halaman' class='blog-pager'>
+          <div>
+            <b:if cond='data:newerPageUrl'>
+              <a class='pager-link' expr:href='data:newerPageUrl' rel='prev'>&#8592; Lebih Baru</a>
+            </b:if>
+          </div>
+          <a class='pager-home' expr:href='data:blog.homepageUrl'>Beranda</a>
+          <div>
+            <b:if cond='data:olderPageUrl'>
+              <a class='pager-link' expr:href='data:olderPageUrl' rel='next'>Lebih Lama &#8594;</a>
+            </b:if>
+          </div>
+        </nav>
+      </b:includable>
+
+      <!-- Komentar Bawaan Blogger -->
+      <b:includable id='postComments' var='post'>
+        <section class='comments-section' id='comments'>
+          <h2 class='comments-title'>Diskusi Pembaca (<data:post.numberOfComments/>)</h2>
+          <b:if cond='data:post.embedCommentForm'>
+            <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'></a>
+            <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='260' id='comment-editor' name='comment-editor' title='Formulir Komentar' width='100%'></iframe>
+          <b:else/>
+            <p class='sidebar-text'>Silakan tinggalkan catatan atau koreksi melalui tautan komentar Blogger atau tombol Lapor Kekeliruan / Salah Konteks di atas.</p>
+          </b:if>
+        </section>
+      </b:includable>
+    </b:widget>
+  </b:section>
+</main>

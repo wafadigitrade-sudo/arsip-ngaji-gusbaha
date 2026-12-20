@@ -1,0 +1,33 @@
+<footer class='site-footer' role='contentinfo'>
+  <div class='container'>
+    <div class='footer-grid'>
+      <div>
+        <p class='footer-brand'>{{SITE_NAME}}</p>
+        <p class='footer-disclaimer'>
+          <strong>Pernyataan Arsip Independen:</strong> Situs ini adalah arsip independen yang dikelola secara mandiri oleh pembaca sebagai pustaka transkrip dan dokumentasi kajian, dan <strong>bukan</strong> merupakan situs resmi KH. Bahauddin Nursalim (Gus Baha) maupun pondok pesantren terkait.
+        </p>
+      </div>
+
+      <div>
+        <h2 class='footer-heading'>Informasi &amp; Tata Kelola</h2>
+        <ul class='footer-links'>
+          <li><a href='{{PAGE_ABOUT}}'>Tentang Kami</a></li>
+          <li><a href='{{PAGE_CONTACT}}'>Kontak</a></li>
+          <li><a href='{{PAGE_PRIVACY}}'>Kebijakan Privasi</a></li>
+          <li><a href='{{PAGE_DISCLAIMER}}'>Disclaimer</a></li>
+        </ul>
+
+        <div class='footer-report-wrap'>
+          <a class='footer-report-link' data-report-link='true' href='{{REPORT_URL}}'{{REPORT_TARGET_ATTR}}>Lapor Koreksi Transkrip</a>
+        </div>
+      </div>
+    </div>
+
+    <div class='footer-bottom'>
+      <span>&#169; {{SITE_NAME}} &#8212; {{TAGLINE}}</span>
+      <span>Kontak Redaksi: {{CONTACT_EMAIL}}</span>
+    </div>
+  </div>
+</footer>
+
+<button aria-label='Kembali ke atas halaman' class='back-to-top' data-back-to-top='true' title='Kembali ke atas' type='button'>&#8593;</button>

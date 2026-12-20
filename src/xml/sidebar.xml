@@ -1,0 +1,81 @@
+<aside aria-label='Bilah Sisi Pustaka' class='site-sidebar' id='sidebar' role='complementary'>
+  <b:section class='sidebar-section' id='sidebar-section' showaddelement='yes'>
+    <b:widget id='HTML1' locked='false' title='Tentang Pustaka' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>Pustaka arsip independen yang menghimpun transkrip ceramah utuh, konteks bahasan kitab, dan anekdot KH. Bahauddin Nursalim (Gus Baha) agar nyaman dibaca ulang.</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <h2 class='sidebar-title'><data:title/></h2>
+        <p class='sidebar-text'><data:content/></p>
+        <p class='sidebar-text'><a href='{{PAGE_ABOUT}}'>Pelajari prinsip penyuntingan kami &#8594;</a></p>
+      </b:includable>
+    </b:widget>
+
+    <b:widget id='Label1' locked='false' title='Kategori Utama' type='Label' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+        <b:widget-setting name='display'>LIST</b:widget-setting>
+        <b:widget-setting name='selectedLabelsList'/>
+        <b:widget-setting name='showType'>ALL</b:widget-setting>
+        <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <h2 class='sidebar-title'><data:title/></h2>
+        <b:if cond='data:labels.notEmpty'>
+          <ul class='category-list'>
+            <b:loop values='data:labels' var='label'>
+              <li>
+                <a expr:href='data:label.url'>
+                  <span><data:label.name/></span>
+                  <span class='category-count'><data:label.count/></span>
+                </a>
+              </li>
+            </b:loop>
+          </ul>
+        <b:else/>
+          <ul class='category-list'>
+{{SIDEBAR_LABEL_FALLBACKS}}
+          </ul>
+        </b:if>
+      </b:includable>
+    </b:widget>
+
+    <b:widget id='PopularPosts1' locked='false' title='Bacaan Pilihan' type='PopularPosts' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+        <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+        <b:widget-setting name='showSnippets'>false</b:widget-setting>
+        <b:widget-setting name='timeRange'>LAST_MONTH</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <h2 class='sidebar-title'><data:title/></h2>
+        <b:if cond='data:posts.notEmpty'>
+          <ul class='popular-list'>
+            <b:loop values='data:posts' var='post'>
+              <li>
+                <a class='popular-item-title' expr:href='data:post.url'><data:post.title/></a>
+                <span class='popular-item-meta'><data:post.date/></span>
+              </li>
+            </b:loop>
+          </ul>
+        <b:else/>
+          <p class='sidebar-text'>Daftar bacaan pilihan akan tampil otomatis setelah arsip mulai dibaca pengunjung.</p>
+        </b:if>
+      </b:includable>
+    </b:widget>
+
+    <b:widget id='HTML2' locked='false' title='Bantu Jaga Ketelitian' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>Jika Anda mendapati kekeliruan kutipan ayat, nama kitab, atau konteks ucapan dalam transkrip, silakan kirim laporan koreksi.</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <h2 class='sidebar-title'><data:title/></h2>
+        <p class='sidebar-text'><data:content/></p>
+        <a class='btn-outline' data-report-link='true' href='{{REPORT_URL}}'{{REPORT_TARGET_ATTR}}>Lapor Kekeliruan / Salah Konteks</a>
+      </b:includable>
+    </b:widget>
+  </b:section>
+
+  <!-- Slot Monetisasi Etis: sidebar_desktop (khusus desktop, nonaktif secara default) -->
+  <aside aria-label='Iklan bilah sisi desktop' class='ad-slot ad-slot--sidebar-desktop' data-ad-slot='sidebar_desktop' hidden='hidden'></aside>
+</aside>
