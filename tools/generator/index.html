@@ -121,6 +121,11 @@
       box-shadow: 0 1px 2px rgba(27, 67, 50, 0.04);
     }
 
+    .card--assistant {
+      border-top: 4px solid var(--accent);
+      background-color: #FFFDF8;
+    }
+
     .card-title {
       margin: 0 0 0.35rem;
       font-family: var(--font-serif);
@@ -144,11 +149,63 @@
       border-radius: 999px;
       background-color: var(--primary-soft);
       color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .step-badge--accent {
+      background-color: var(--accent-soft);
+      color: #92400E;
     }
 
     .step-badge--optional {
       background-color: var(--surface-tint);
       color: var(--muted);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .preset-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #E5D5B5;
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .preset-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .preset-btn span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+
+    .inline-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      align-items: center;
     }
 
     .field {
@@ -376,6 +433,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
       transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
 
@@ -630,7 +688,7 @@
     <div class="topbar-inner">
       <div>
         <h1>Generator Postingan HTML Blogger &mdash; Arsip Ngaji Gus Baha</h1>
-        <p>Alat lokal (offline) dengan pengaman kelengkapan sumber, konteks utuh, dan anti-multi-tafsir sebelum dipublikasikan ke Blogger.</p>
+        <p>Alat lokal (offline) dengan asisten isi otomatis dari YouTube dan pengaman anti-multi-tafsir sebelum dipublikasikan ke Blogger.</p>
       </div>
       <div class="topbar-actions">
         <button class="btn btn-light" id="btn-save-draft" type="button">Simpan Draf di Browser</button>
@@ -650,6 +708,40 @@
     <div class="layout">
       <!-- Kolom Kiri: Formulir Terstruktur -->
       <form id="generator-form" novalidate>
+        <!-- Asisten Cepat 1-Klik: Pilih Video Resmi + Olah Transkrip Asli YouTube -->
+        <section class="card card--assistant">
+          <h2 class="card-title">
+            <span>Asisten Cepat: Isi Otomatis dari YouTube (1 Klik)</span>
+            <span class="step-badge step-badge--accent">Praktis</span>
+          </h2>
+          <p class="help-text">Pilih salah satu video resmi <strong>SANTRI GAYENG</strong> terverifikasi di bawah ini untuk langsung mengisi metadata formulir, lalu tempel transkrip asli dari tombol <em>&ldquo;Tampilkan transkrip&rdquo;</em> di YouTube agar bab menit dan paragraf tersusun otomatis.</p>
+
+          <div class="preset-grid">
+            <button class="preset-btn" type="button" data-preset-idx="0">
+              <strong>1. Tiga Langkah Bersyukur &amp; Bersabar (SANTRI GAYENG &bull; 21:32)</strong>
+              <span>Label cocok: Ceramah Utuh / Keluarga &amp; Hati &mdash; Klik untuk langsung isi metadata</span>
+            </button>
+            <button class="preset-btn" type="button" data-preset-idx="1">
+              <strong>2. Syukur Level Maksimal &mdash; Kajian Kitab (SANTRI GAYENG &bull; 16:27)</strong>
+              <span>Label cocok: Ceramah Utuh / Tafsir &amp; Kitab &mdash; Klik untuk langsung isi metadata</span>
+            </button>
+            <button class="preset-btn" type="button" data-preset-idx="2">
+              <strong>3. Cara Menjaga Hati Agar Tidak Mudah Kecewa dengan Keluarga (SANTRI GAYENG &bull; 18:15)</strong>
+              <span>Label cocok: Keluarga &amp; Hati &mdash; Klik untuk langsung isi metadata</span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="f-raw-yt-transcript">Tempel Transkrip Asli dari YouTube (Opsional — untuk isi Bab &amp; Transkrip 1 Klik)</label>
+            <textarea id="f-raw-yt-transcript" style="min-height:110px;" placeholder="Di YouTube: klik '...lainnya' pada deskripsi video -> klik 'Tampilkan transkrip' -> salin semua teks ber-menit (0:00 ...) lalu tempel di sini, kemudian klik tombol di bawah."></textarea>
+            <div class="inline-action-row">
+              <button class="btn btn-accent" id="btn-parse-transcript" type="button">Olah Transkrip &amp; Isi Formulir Otomatis</button>
+              <a class="btn btn-outline" id="btn-open-yt" href="https://www.youtube.com/@SantriGayeng" target="_blank" rel="noopener noreferrer">Buka Video di YouTube &#8599;</a>
+            </div>
+            <div id="assistant-status" hidden></div>
+          </div>
+        </section>
+
         <!-- Bagian 1: Identitas & Sumber Ceramah Utuh -->
         <section class="card">
           <h2 class="card-title">
@@ -681,7 +773,7 @@
 
             <div>
               <label class="field-label" for="f-duration">Durasi Ceramah Utuh <span class="req">*</span></label>
-              <input id="f-duration" type="text" placeholder="Contoh: 01:12:45 atau 39:50">
+              <input id="f-duration" type="text" placeholder="Contoh: 01:12:45 atau 21:32">
               <p class="help-text">Tulis durasi asli rekaman utuh di YouTube (format MM:SS atau HH:MM:SS).</p>
             </div>
           </div>
@@ -689,12 +781,16 @@
           <div class="field">
             <label class="field-label" for="f-youtube-url">Tautan Video YouTube Ceramah Utuh <span class="req">*</span></label>
             <input id="f-youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/...">
+            <div class="inline-action-row">
+              <button class="btn btn-outline" id="btn-fetch-yt-meta" type="button">Ambil Judul &amp; Kanal Otomatis</button>
+              <span class="help-text" style="margin:0;">Memerlukan koneksi internet (opsional).</span>
+            </div>
             <div id="youtube-status" hidden></div>
           </div>
 
           <div class="field">
             <label class="field-label" for="f-channel">Nama Kanal Sumber Resmi <span class="req">*</span></label>
-            <input id="f-channel" type="text" placeholder="Contoh: Santri Gayeng / Ngaji Kyai / LP3IA Narukan">
+            <input id="f-channel" type="text" placeholder="Contoh: SANTRI GAYENG / Ngaji Kyai / LP3IA Narukan">
             <p class="help-text">Cantumkan nama kanal sumber resmi pengunggah ceramah utuh.</p>
           </div>
 
@@ -723,7 +819,7 @@
 
           <div class="field">
             <label class="field-label" for="f-summary">Intisari Utama (3&ndash;5 Poin Ringkas, Satu Poin per Baris) <span class="req">*</span></label>
-            <textarea id="f-summary" placeholder="Tulis 3 sampai 5 poin intisari (1 baris = 1 poin):&#10;Syukur berawal dari menyadari nikmat iman dan kesehatan harian.&#10;Qanaah adalah kelapangan hati disertai ikhtiar, bukan pasrah tanpa usaha.&#10;Memahami analogi ceramah perlu menyimak alur kitab secara utuh."></textarea>
+            <textarea id="f-summary" placeholder="Tulis 3 sampai 5 poin intisari (1 baris = 1 poin):&#10;Pokok bahasan pertama sesuai rekaman utuh.&#10;Penjelasan batas konteks agar tidak menimbulkan salah tafsir.&#10;Pesan praktis penutup majelis."></textarea>
             <div class="counter-row">
               <span class="help-text" style="margin:0;">Masuk ke kotak <code>.angb-summary-box</code> dengan tombol <strong>Salin Intisari + Sumber Ceramah</strong>.</span>
               <span id="summary-counter" class="counter-warn">0 poin (target 3&ndash;5 poin)</span>
@@ -876,7 +972,42 @@
         "nukilan-kitab": "Nukilan Kitab"
       };
 
+      // Daftar video resmi SANTRI GAYENG terverifikasi (ID, kanal, durasi asli)
+      var VERIFIED_PRESETS = [
+        {
+          title: "Tiga Langkah Bersyukur dan Bersabar Saat Menghadapi Kesulitan Hidup — Pengajian Gus Baha",
+          topicType: "ceramah-utuh",
+          youtubeUrl: "https://www.youtube.com/watch?v=06tbGwmQ0vM",
+          channel: "SANTRI GAYENG",
+          duration: "21:32",
+          context:
+            "Rekaman utuh pengajian KH. Bahauddin Nursalim (Gus Baha) yang dipublikasikan melalui kanal resmi SANTRI GAYENG dengan tema langkah-langkah bersyukur dan bersabar saat menghadapi kesulitan hidup. Disajikan utuh beserta rentang menit agar pembaca menyimak konteks penjelasan secara lengkap."
+        },
+        {
+          title: "Hakikat Syukur Level Maksimal dalam Pandangan Kitab — Pengajian Gus Baha",
+          topicType: "ceramah-utuh",
+          youtubeUrl: "https://www.youtube.com/watch?v=3WFz8m9oMNE",
+          channel: "SANTRI GAYENG",
+          duration: "16:27",
+          context:
+            "Rekaman utuh pengajian KH. Bahauddin Nursalim (Gus Baha) di kanal resmi SANTRI GAYENG mengenai hakikat syukur tingkat tertinggi dalam tradisi kitab ulama. Disusun secara utuh agar alur argumen dan rujukan ilmu tetap terjaga dari awal hingga selesai."
+        },
+        {
+          title: "Menjaga Hati Agar Tidak Mudah Kecewa dalam Kehidupan Keluarga — Pengajian Gus Baha",
+          topicType: "penjelasan-tematik",
+          youtubeUrl: "https://www.youtube.com/watch?v=c4c-7z5cTsk",
+          channel: "SANTRI GAYENG",
+          duration: "18:15",
+          context:
+            "Rekaman utuh penjelasan KH. Bahauddin Nursalim (Gus Baha) di kanal resmi SANTRI GAYENG mengenai cara menyikapi dinamika keluarga agar hati tetap lapang dan tidak mudah kecewa berlebihan. Disajikan utuh supaya konteks nasihat keluarga tetap proporsional."
+        }
+      ];
+
       var form = document.getElementById("generator-form");
+      var fRawTranscript = document.getElementById("f-raw-yt-transcript");
+      var btnOpenYt = document.getElementById("btn-open-yt");
+      var assistantStatus = document.getElementById("assistant-status");
+
       var fTitle = document.getElementById("f-title");
       var fTopicType = document.getElementById("f-topic-type");
       var fDuration = document.getElementById("f-duration");
@@ -929,10 +1060,20 @@
         }
       }
 
-      /**
-       * Ekstrak YouTube Video ID dari URL resmi youtube.com/watch?v=... atau youtu.be/...
-       * Menolak tautan YouTube Shorts agar tetap menjaga prinsip ceramah utuh.
-       */
+      function formatSecondsToClock(totalSec) {
+        var sec = Math.max(0, Math.floor(Number(totalSec) || 0));
+        var h = Math.floor(sec / 3600);
+        var m = Math.floor((sec % 3600) / 60);
+        var s = sec % 60;
+        var mm = m < 10 ? "0" + m : String(m);
+        var ss = s < 10 ? "0" + s : String(s);
+        if (h > 0) {
+          var hh = h < 10 ? "0" + h : String(h);
+          return hh + ":" + mm + ":" + ss;
+        }
+        return mm + ":" + ss;
+      }
+
       function extractYoutubeInfo(rawUrl) {
         var trimmed = String(rawUrl || "").trim();
         if (!trimmed) {
@@ -943,7 +1084,10 @@
         try {
           parsed = new URL(trimmed);
         } catch (err) {
-          return { id: "", error: "Format URL YouTube tidak valid. Contoh: https://www.youtube.com/watch?v=XXXXXXXXXXX atau https://youtu.be/XXXXXXXXXXX" };
+          return {
+            id: "",
+            error: "Format URL YouTube tidak valid. Contoh: https://www.youtube.com/watch?v=XXXXXXXXXXX atau https://youtu.be/XXXXXXXXXXX"
+          };
         }
 
         var host = parsed.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
@@ -981,10 +1125,6 @@
         return { id: videoId, error: "" };
       }
 
-      /**
-       * Parse format waktu MM:SS atau HH:MM:SS menjadi total detik.
-       * Mengembalikan null jika format tidak valid.
-       */
       function parseTimestampToSeconds(raw) {
         var cleaned = String(raw || "").trim();
         if (!cleaned) return null;
@@ -996,13 +1136,17 @@
         var c = match[3] !== undefined ? parseInt(match[3], 10) : null;
 
         if (c === null) {
-          // MM:SS
           if (b > 59) return null;
           return a * 60 + b;
         }
-        // HH:MM:SS
         if (b > 59 || c > 59) return null;
         return a * 3600 + b * 60 + c;
+      }
+
+      function setAssistantStatus(type, message) {
+        assistantStatus.hidden = false;
+        assistantStatus.className = "status-pill status-pill--" + type;
+        assistantStatus.textContent = message;
       }
 
       function updateYoutubeStatus() {
@@ -1011,6 +1155,7 @@
           youtubeStatus.hidden = true;
           youtubeStatus.className = "";
           youtubeStatus.textContent = "";
+          btnOpenYt.href = "https://www.youtube.com/@SantriGayeng";
           return;
         }
         var info = extractYoutubeInfo(val);
@@ -1018,6 +1163,7 @@
         if (info.id) {
           youtubeStatus.className = "status-pill status-pill--ok";
           youtubeStatus.textContent = "Video ID YouTube valid: " + info.id;
+          btnOpenYt.href = "https://www.youtube.com/watch?v=" + info.id;
         } else {
           youtubeStatus.className = "status-pill status-pill--error";
           youtubeStatus.textContent = info.error;
@@ -1183,6 +1329,262 @@
         glossaryList.appendChild(item);
       }
 
+      /**
+       * Mengolah teks transkrip asli yang disalin dari YouTube ("Tampilkan transkrip"),
+       * Tactiq (00:16:05.100 teks), Kome, maupun SRT/VTT menjadi daftar bab rentang
+       * menit utuh dan paragraf transkrip rapi tanpa mengarang teks.
+       */
+      function cleanCueText(text) {
+        return String(text || "")
+          .replace(/\[(musik|music|tepuk tangan|applause|tertawa|laughter)\]/gi, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function parseRawYoutubeTranscript(raw) {
+        var lines = String(raw || "").replace(/\r\n/g, "\n").split("\n");
+        var cues = [];
+        var currentSec = null;
+        var currentWords = [];
+
+        function flushCue() {
+          if (currentSec !== null && currentWords.length > 0) {
+            var text = cleanCueText(currentWords.join(" "));
+            if (text) {
+              cues.push({ sec: currentSec, text: text });
+            }
+          }
+          currentWords = [];
+        }
+
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line) continue;
+          // Lewati header file VTT atau nomor urut SRT
+          if (/^(WEBVTT|\d+)$/i.test(line)) continue;
+
+          // Format SRT/VTT: 00:16:05,100 --> 00:16:09,500
+          var rangeMatch = line.match(/^(\d{1,2}:\d{2}(?::\d{2})?)(?:[.,]\d{1,3})?\s*-->\s*\d{1,2}:\d{2}/);
+          if (rangeMatch) {
+            var rangeSec = parseTimestampToSeconds(rangeMatch[1]);
+            if (rangeSec !== null) {
+              flushCue();
+              currentSec = rangeSec;
+              continue;
+            }
+          }
+
+          // Format 1: baris khusus timestamp saja (misal "0:00", "00:16:05.100", "[04:15]")
+          var soloMatch = line.match(/^[\[(]?(\d{1,2}:\d{2}(?::\d{2})?)(?:[.,]\d{1,3})?[\])]?$/);
+          if (soloMatch) {
+            var soloSec = parseTimestampToSeconds(soloMatch[1]);
+            if (soloSec !== null) {
+              flushCue();
+              currentSec = soloSec;
+              continue;
+            }
+          }
+
+          // Format 2: timestamp di awal baris diikuti teks (misal "00:16:05.100 undang-undang" atau "0:00 Assalamualaikum...")
+          var inlineMatch = line.match(/^[\[(]?(\d{1,2}:\d{2}(?::\d{2})?)(?:[.,]\d{1,3})?[\])]?(?:\s*[-–|]\s*|\s+)(.+)$/);
+          if (inlineMatch) {
+            var inSec = parseTimestampToSeconds(inlineMatch[1]);
+            if (inSec !== null) {
+              flushCue();
+              currentSec = inSec;
+              var cleanedInline = cleanCueText(inlineMatch[2]);
+              if (cleanedInline) {
+                currentWords.push(cleanedInline);
+              }
+              continue;
+            }
+          }
+
+          if (currentSec !== null) {
+            var cleanedLine = cleanCueText(line);
+            if (cleanedLine) {
+              currentWords.push(cleanedLine);
+            }
+          }
+        }
+        flushCue();
+        return cues;
+      }
+
+      function applyRawYoutubeTranscript() {
+        var raw = fRawTranscript.value.trim();
+        if (!raw) {
+          setAssistantStatus(
+            "error",
+            "Tempel dulu transkrip ber-menit dari tombol 'Tampilkan transkrip' di YouTube."
+          );
+          return;
+        }
+
+        var cues = parseRawYoutubeTranscript(raw);
+        if (cues.length < 3) {
+          setAssistantStatus(
+            "error",
+            "Format timestamp YouTube (misal 0:00, 0:05) tidak terdeteksi. Pastikan Anda menyalin langsung dari panel 'Tampilkan transkrip' YouTube."
+          );
+          return;
+        }
+
+        var lastSec = cues[cues.length - 1].sec;
+        var totalDurSec = parseTimestampToSeconds(fDuration.value) || lastSec;
+        if (totalDurSec < lastSec) totalDurSec = lastSec;
+        if (!fDuration.value.trim()) {
+          fDuration.value = formatSecondsToClock(totalDurSec);
+        }
+
+        // Bagi transkrip asli ke 4 segmen rentang argumen utuh (atau 3 jika pendek)
+        var bucketCount = totalDurSec >= 900 ? 4 : 3;
+        var bucketSize = Math.max(60, Math.ceil(totalDurSec / bucketCount));
+
+        var buckets = [];
+        for (var b = 0; b < bucketCount; b++) {
+          var bStart = b === 0 ? 0 : b * bucketSize;
+          var bEnd = b === bucketCount - 1 ? totalDurSec : (b + 1) * bucketSize - 1;
+          if (bStart > totalDurSec) break;
+          buckets.push({
+            index: b + 1,
+            startSec: bStart,
+            endSec: Math.min(totalDurSec, bEnd),
+            cues: []
+          });
+        }
+
+        for (var c = 0; c < cues.length; c++) {
+          var idx = Math.min(buckets.length - 1, Math.floor(cues[c].sec / bucketSize));
+          buckets[idx].cues.push(cues[c].text);
+        }
+
+        chapterList.innerHTML = "";
+        var transcriptBlocks = [];
+
+        for (var k = 0; k < buckets.length; k++) {
+          var seg = buckets[k];
+          var startStr = formatSecondsToClock(seg.startSec);
+          var endStr = formatSecondsToClock(seg.endSec);
+          var segTitle =
+            k === 0
+              ? "Pengantar & Pembukaan Bahasan"
+              : k === buckets.length - 1
+              ? "Penegasan Konteks & Penutup Kajian"
+              : "Lanjutan Uraian Bahasan (Bagian " + seg.index + ")";
+
+          createChapterRow({
+            start: startStr,
+            end: endStr,
+            title: segTitle,
+            desc: "Rentang pembahasan utuh dari menit " + startStr + " hingga " + endStr + " (silakan sesuaikan judul bab setelah menyimak)."
+          });
+
+          transcriptBlocks.push("## " + seg.index + ". " + segTitle + " (" + startStr + " - " + endStr + ")");
+
+          // Kelompokkan setiap ~6 baris subtitle menjadi 1 paragraf nyaman dibaca
+          var chunkSize = 6;
+          for (var p = 0; p < seg.cues.length; p += chunkSize) {
+            var para = seg.cues.slice(p, p + chunkSize).join(" ").replace(/\s+/g, " ").trim();
+            if (para) {
+              transcriptBlocks.push(para);
+            }
+          }
+        }
+
+        fTranscript.value = transcriptBlocks.join("\n\n");
+
+        if (!fSummary.value.trim()) {
+          fSummary.value =
+            "Simak pengantar bahasan pada menit 00:00 agar memahami latar kajian secara utuh.\n" +
+            "[Tulis ringkasan pokok argumen utama dari rekaman yang baru Anda simak di sini]\n" +
+            "[Tulis pesan praktis penutup sesuai rekaman utuh di sini]";
+          updateSummaryCounter();
+        }
+
+        setAssistantStatus(
+          "ok",
+          "Berhasil mengolah " +
+            cues.length +
+            " baris transkrip asli YouTube menjadi " +
+            buckets.length +
+            " bab rentang menit & paragraf rapi. Silakan tinjau, rapikan judul bab/intisari, lalu centang 3 checklist verifikasi."
+        );
+        saveDraftToStorage();
+      }
+
+      function applyPreset(idx) {
+        var preset = VERIFIED_PRESETS[idx];
+        if (!preset) return;
+
+        fTitle.value = preset.title;
+        fTopicType.value = preset.topicType;
+        fYoutubeUrl.value = preset.youtubeUrl;
+        fChannel.value = preset.channel;
+        fDuration.value = preset.duration;
+        fContext.value = preset.context;
+
+        updateYoutubeStatus();
+        updateParentFieldVisibility();
+        updateContextCounter();
+
+        setAssistantStatus(
+          "ok",
+          "Metadata video resmi '" +
+            preset.channel +
+            "' (" +
+            preset.duration +
+            ") telah terisi! Klik 'Buka Video di YouTube', salin transkrip aslinya, lalu tempel di kotak di atas."
+        );
+      }
+
+      function fetchYoutubeMetadataOnline() {
+        var url = fYoutubeUrl.value.trim();
+        var info = extractYoutubeInfo(url);
+        if (!info.id) {
+          setAssistantStatus("error", "Masukkan tautan YouTube yang valid terlebih dahulu.");
+          return;
+        }
+
+        setAssistantStatus("warn", "Mengambil judul dan nama kanal dari YouTube...");
+        var canonical = "https://www.youtube.com/watch?v=" + info.id;
+
+        window
+          .fetch("https://noembed.com/embed?url=" + encodeURIComponent(canonical))
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (data.error) throw new Error(data.error);
+            if (data.title && !fTitle.value.trim()) {
+              fTitle.value = String(data.title).trim();
+            }
+            if (data.author_name) {
+              fChannel.value = String(data.author_name).trim();
+            }
+            if (!fContext.value.trim() && data.title && data.author_name) {
+              fContext.value =
+                "Rekaman utuh pengajian KH. Bahauddin Nursalim (Gus Baha) berjudul \"" +
+                data.title +
+                "\" dari kanal resmi " +
+                data.author_name +
+                ". Disajikan utuh beserta rentang menit agar pembaca menyimak konteks penjelasan secara lengkap.";
+              updateContextCounter();
+            }
+            setAssistantStatus(
+              "ok",
+              "Info video berhasil dimuat: " + (data.author_name || "YouTube") + " — silakan pastikan durasi dan tempel transkrip aslinya."
+            );
+          })
+          .catch(function () {
+            setAssistantStatus(
+              "warn",
+              "Tidak dapat mengambil info otomatis (offline atau dibatasi jaringan). Silakan isi Judul dan Nama Kanal secara manual."
+            );
+          });
+      }
+
       function collectChapters() {
         var rows = chapterList.querySelectorAll("[data-chapter-row]");
         var result = [];
@@ -1212,10 +1614,6 @@
         return result;
       }
 
-      /**
-       * Konversi transkrip teks terstruktur (## H2, ### H3, > blockquote, paragraf normal)
-       * menjadi HTML bersih dan aman untuk Blogger.
-       */
       function convertTranscriptToHtml(rawText) {
         var lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n");
         var blocks = [];
@@ -1394,7 +1792,6 @@
             ? d.chapters[0].startText + " \u2013 " + d.chapters[d.chapters.length - 1].endText + " (dari ceramah utuh " + d.duration + ")"
             : "Utuh (" + d.duration + ")";
 
-        // 1. Kotak Baca dalam Konteks Utuh
         var contextMetaLines = [
           '    <p class="angb-context-meta-item"><strong>Kanal Sumber:</strong> ' + escapeHtml(d.channel) + "</p>",
           '    <p class="angb-context-meta-item"><strong>Tautan Video Asli:</strong> <a href="' +
@@ -1424,7 +1821,6 @@
           "</section>"
         );
 
-        // 2. Lite YouTube Embed Ceramah Utuh
         parts.push(
           '<div class="angb-video" id="video-ceramah-utama" data-youtube-id="' +
             escapeHtml(d.videoId) +
@@ -1437,7 +1833,6 @@
             '"></div>'
         );
 
-        // 3. Navigasi Rentang Argumen Utuh
         var chapterItems = d.chapters
           .map(function (ch) {
             var descHtml = ch.desc
@@ -1478,10 +1873,8 @@
           "</section>"
         );
 
-        // 4. Transkrip Terstruktur
         parts.push(convertTranscriptToHtml(d.transcript));
 
-        // 5. Kotak Intisari Utama (.angb-summary-box)
         var summaryLis = d.summaryPoints
           .map(function (pt) {
             return "      <li>" + escapeHtml(pt) + "</li>";
@@ -1508,7 +1901,6 @@
           "</section>"
         );
 
-        // 6. Glosarium Istilah (opsional)
         if (d.glossary.length > 0) {
           var glItems = d.glossary
             .map(function (g) {
@@ -1538,7 +1930,6 @@
           );
         }
 
-        // 7. Kartu Rekomendasi Afiliasi Buku/Rujukan (opsional)
         if (d.affiliate) {
           parts.push(
             '<aside class="angb-affiliate-card" aria-label="Rujukan buku terkait kajian">\n' +
@@ -1681,6 +2072,7 @@
         glossaryList.innerHTML = "";
         createChapterRow(null);
         clearErrors();
+        assistantStatus.hidden = true;
         htmlOutput.value = "";
         btnCopyHtml.disabled = true;
         copyStatus.textContent = "Formulir telah dikosongkan.";
@@ -1726,6 +2118,17 @@
       }
 
       // Event Listeners
+      var presetBtns = document.querySelectorAll("[data-preset-idx]");
+      for (var p = 0; p < presetBtns.length; p++) {
+        presetBtns[p].addEventListener("click", function () {
+          var idx = parseInt(this.getAttribute("data-preset-idx"), 10);
+          applyPreset(idx);
+        });
+      }
+
+      document.getElementById("btn-parse-transcript").addEventListener("click", applyRawYoutubeTranscript);
+      document.getElementById("btn-fetch-yt-meta").addEventListener("click", fetchYoutubeMetadataOnline);
+
       fYoutubeUrl.addEventListener("input", updateYoutubeStatus);
       fTopicType.addEventListener("change", updateParentFieldVisibility);
       fContext.addEventListener("input", updateContextCounter);
