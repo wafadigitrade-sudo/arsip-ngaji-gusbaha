@@ -7,7 +7,7 @@
       <div class='site-brand'>
         <p class='site-title'>
           <a expr:href='data:blog.homepageUrl'>
-            <span aria-hidden='true' class='brand-mark'>A</span>
+            <img alt='Logo {{SITE_NAME}}' class='brand-logo-img' height='38' src='{{ASSET_BASE_URL}}/assets/logo.svg?v={{ASSET_VERSION}}' width='38'/>
             <span><data:blog.title/></span>
           </a>
         </p>

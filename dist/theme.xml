@@ -25,6 +25,12 @@
     <link expr:href='data:view.url.canonical' rel='canonical'/>
     <b:include data='blog' name='all-head-content'/>
 
+    <!-- Favicon & Ikon Aplikasi Kustom dari GitHub Pages -->
+    <link href='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/assets/favicon.svg?v=1.1.0' rel='icon' type='image/svg+xml'/>
+    <link href='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/assets/favicon-32.png?v=1.1.0' rel='icon' sizes='32x32' type='image/png'/>
+    <link href='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/assets/favicon-192.png?v=1.1.0' rel='icon' sizes='192x192' type='image/png'/>
+    <link href='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/assets/apple-touch-icon.png?v=1.1.0' rel='apple-touch-icon' sizes='180x180'/>
+
     <!-- Open Graph & Twitter Card -->
     <meta content='id_ID' property='og:locale'/>
     <meta expr:content='data:blog.title.escaped' property='og:site_name'/>
@@ -83,7 +89,7 @@
   -----------------------------------------------
   Blogger Template Style
   Name:     Arsip Ngaji Gus Baha (Hybrid v3)
-  Version:  1.0.0
+  Version:  1.1.0
   AssetURL: https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha
   -----------------------------------------------
   */
@@ -119,7 +125,7 @@
     ]]></b:template-skin>
 
     <!-- Stylesheet Utama dari GitHub Pages -->
-    <link href='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/css/style.css?v=1.0.0' rel='stylesheet' type='text/css'/>
+    <link href='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/css/style.css?v=1.1.0' rel='stylesheet' type='text/css'/>
   </head>
 <body>
   <a class='skip-link' href='#main-content'>Langsung ke isi bacaan</a>
@@ -131,7 +137,7 @@
         <div class='site-brand'>
           <p class='site-title'>
             <a expr:href='data:blog.homepageUrl'>
-              <span aria-hidden='true' class='brand-mark'>A</span>
+              <img alt='Logo Arsip Ngaji Gus Baha' class='brand-logo-img' height='38' src='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/assets/logo.svg?v=1.1.0' width='38'/>
               <span><data:blog.title/></span>
             </a>
           </p>
@@ -581,7 +587,7 @@
   //<![CDATA[
   window.ArsipNgajiConfig = {
     siteName: "Arsip Ngaji Gus Baha",
-    assetVersion: "1.0.0",
+    assetVersion: "1.1.0",
     contactEmail: "redaksi.arsipngajigusbaha@gmail.com",
     reportFormUrl: ""
   };
@@ -589,7 +595,7 @@
   </script>
 
   <!-- Script Modular dari GitHub Pages -->
-  <script defer='defer' src='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/js/app.js?v=1.0.0' type='text/javascript'></script>
-  <script defer='defer' src='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/js/monetization.js?v=1.0.0' type='text/javascript'></script>
+  <script defer='defer' src='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/js/app.js?v=1.1.0' type='text/javascript'></script>
+  <script defer='defer' src='https://wafadigitrade-sudo.github.io/arsip-ngaji-gusbaha/js/monetization.js?v=1.1.0' type='text/javascript'></script>
 </body>
 </html>

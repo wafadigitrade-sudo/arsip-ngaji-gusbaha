@@ -20,10 +20,12 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const CONFIG_PATH = path.join(ROOT_DIR, "config.json");
 const SRC_CSS_DIR = path.join(ROOT_DIR, "src", "css");
 const SRC_JS_DIR = path.join(ROOT_DIR, "src", "js");
+const SRC_ASSETS_DIR = path.join(ROOT_DIR, "src", "assets");
 const SRC_XML_DIR = path.join(ROOT_DIR, "src", "xml");
 const PAGES_DIR = path.join(ROOT_DIR, "pages");
 const DOCS_CSS_DIR = path.join(ROOT_DIR, "docs", "css");
 const DOCS_JS_DIR = path.join(ROOT_DIR, "docs", "js");
+const DOCS_ASSETS_DIR = path.join(ROOT_DIR, "docs", "assets");
 const DIST_DIR = path.join(ROOT_DIR, "dist");
 const DIST_THEME_PATH = path.join(DIST_DIR, "theme.xml");
 const DIST_PAGES_IMPORT_PATH = path.join(DIST_DIR, "pages-import.xml");
@@ -665,6 +667,10 @@ function main() {
     const copiedJs = copyDirectoryFiles(SRC_JS_DIR, DOCS_JS_DIR);
     console.log(`[Build] Menyalin aset CSS -> ${copiedCss.join(", ")}`);
     console.log(`[Build] Menyalin aset JS  -> ${copiedJs.join(", ")}`);
+    if (fs.existsSync(SRC_ASSETS_DIR)) {
+      const copiedAssets = copyDirectoryFiles(SRC_ASSETS_DIR, DOCS_ASSETS_DIR);
+      console.log(`[Build] Menyalin aset Logo/Favicon -> ${copiedAssets.join(", ")}`);
+    }
 
     ensureDir(DIST_DIR);
     const compiledXml = buildThemeXml(config, resolved.url);
